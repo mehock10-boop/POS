@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ลงทะเบียนรับส่วนลด 50 บาท - Jimmy Hair Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--brand:#b91c1c;--border:color-mix(in srgb,#b91c1c 25%,#e2e8f0);}
+body{min-height:100vh;font-family:'Segoe UI',Tahoma,sans-serif;background:radial-gradient(circle at top,#fff 0,#f8f8f8 45%,#efefef 100%);color:#102018;display:flex;align-items:center;justify-content:center;padding:20px;}
+.wrap{width:min(520px,100%)}
+.card{background:rgba(255,255,255,.97);border:1px solid var(--border);border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.12);overflow:hidden}
+.hero{background:linear-gradient(135deg,#b91c1c,color-mix(in srgb,#b91c1c 70%,#000));color:#fff;padding:28px 24px;text-align:center}
+.logo-wrap{width:116px;height:116px;border-radius:28px;overflow:hidden;margin:0 auto 14px;box-shadow:0 12px 30px rgba(0,0,0,.3);background:#fff;display:flex;align-items:center;justify-content:center;}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font-size:1.55rem;line-height:1.25;margin-bottom:6px}
+.sub{font-size:.95rem;opacity:.92}
+.promo{margin:18px auto 0;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:14px}
+.promo .big{font-size:2.3rem;font-weight:900;letter-spacing:.02em}
+.form{padding:24px}
+label{display:block;font-size:.86rem;font-weight:700;margin:14px 0 6px}
+input,select,textarea{width:100%;border:1.5px solid var(--border);border-radius:14px;padding:12px 14px;font-size:1rem;outline:none;background:#fff;font-family:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 12%,transparent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{width:100%;margin-top:18px;border:none;background:var(--brand);color:#fff;padding:14px 18px;border-radius:16px;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 10px 20px color-mix(in srgb,var(--brand) 30%,transparent);transition:opacity .2s}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.note{font-size:.78rem;color:#64748b;line-height:1.6;margin-top:12px;text-align:center}
+.success{padding:26px;text-align:center;display:none}
+.success .check{font-size:3.5rem;margin-bottom:8px}
+.code{display:inline-block;margin:14px 0;background:#f8fafc;border:1px dashed var(--brand);border-radius:14px;padding:10px 16px;font-weight:900;color:var(--brand);font-size:1.15rem}
+.err{display:none;background:#fee2e2;color:#991b1b;border:1px solid #fecaca;border-radius:14px;padding:10px 12px;margin-top:12px;font-size:.9rem}
+@media(max-width:480px){body{padding:10px}.grid{grid-template-columns:1fr}.hero{padding:22px 18px}.form{padding:18px}.logo-wrap{width:96px;height:96px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="hero">
+      <div class="logo-wrap"><img src="data:image/jpeg;base64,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" alt="Jimmy Hair Studio" /></div>
+      <h1>Jimmy Hair Studio</h1>
+      <p class="sub">JIMMY HAIR STUDIO • ลงทะเบียนรับส่วนลดลูกค้าใหม่</p>
+      <div class="promo">
+        <div>สมัครวันนี้ รับส่วนลดทันที</div>
+        <div class="big">฿50</div>
+      </div>
+    </div>
+    <div class="form" id="formBox">
+      <label>ชื่อ-นามสกุล *</label>
+      <input id="name" type="text" placeholder="กรอกชื่อของคุณ" autocomplete="name" />
+      <label>เบอร์โทร *</label>
+      <input id="phone" type="tel" placeholder="08x-xxx-xxxx" autocomplete="tel" />
+      <label>อีเมล</label>
+      <input id="email" type="email" placeholder="ไม่บังคับ" autocomplete="email" />
+      <div class="grid">
+        <div><label>วันเกิด</label><input id="dob" type="date" /></div>
+        <div><label>เพศ</label><select id="gender"><option>หญิง</option><option>ชาย</option><option>อื่นๆ</option></select></div>
+      </div>
+      <label>หมายเหตุ</label>
+      <textarea id="note" rows="2" placeholder="เช่น แพ้สีผม / ต้องการปรึกษา"></textarea>
+      <div class="err" id="errBox"></div>
+      <button class="btn" id="submitBtn" onclick="submitRegistration()">✅ ลงทะเบียนรับส่วนลด ฿50</button>
+      <p class="note">ข้อมูลนี้ใช้สำหรับติดต่อ ยืนยันสิทธิ์ และบริการของร้านเท่านั้น</p>
+    </div>
+    <div class="success" id="successBox">
+      <div class="check">🎉</div>
+      <h2>ลงทะเบียนสำเร็จ</h2>
+      <p style="color:#64748b;margin-top:8px;">แสดงหน้านี้ที่ร้านเพื่อรับส่วนลดลูกค้าใหม่</p>
+      <div class="code" id="voucherCode">NEW50</div>
+      <p style="font-weight:700;margin-bottom:4px;">Jimmy Hair Studio</p>
+      <a href="https://lin.ee/tnt6sh4" target="_blank"
+        style="display:block;margin-top:16px;background:#06C755;color:white;text-align:center;padding:14px;border-radius:14px;font-weight:700;text-decoration:none;font-size:1rem;">
+        💚 เพิ่มเพื่อน LINE OA
+      </a>
+    </div>
+  </div>
+</div>
+<script>
+// ===== Google Sheets Registration =====
+// 1) สร้าง Google Sheet + Apps Script จากไฟล์ google_apps_script_code.js
+// 2) Deploy เป็น Web app แล้วเอา URL มาใส่แทนข้อความด้านล่างในทั้ง 3 ไฟล์ register-*.html
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1qHiamaN1sTzGd6H3m7qpvZwN_pp1CZRu__TUr_OoKlTwEssB-Xx_RkO3d0aJxvh2zQ/exec";
+const BRANCH_NAME = "Jimmy Hair Studio";
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function phoneClean(v) { return String(v||'').replace(/[^0-9]/g,''); }
+function showErr(msg) { const e=document.getElementById('errBox'); e.textContent=msg; e.style.display='block'; }
+function hideErr() { document.getElementById('errBox').style.display='none'; }
+
+async function submitRegistration() {
+  hideErr();
+  const btn = document.getElementById('submitBtn');
+  const name = document.getElementById('name').value.trim();
+  const phone = phoneClean(document.getElementById('phone').value);
+
+  if (!name) return showErr('กรุณากรอกชื่อ');
+  if (phone.length < 9) return showErr('กรุณากรอกเบอร์โทรให้ถูกต้อง');
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_GOOGLE_SCRIPT')) {
+    return showErr('ยังไม่ได้ใส่ Google Apps Script URL ในไฟล์ register นี้');
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'กำลังบันทึก...';
+
+  const voucherCode = 'NEW50-' + phone.slice(-4);
+  const payload = {
+    id: uid(),
+    branch: BRANCH_NAME,
+    name,
+    phone,
+    email: document.getElementById('email').value.trim(),
+    gender: document.getElementById('gender').value,
+    dob: document.getElementById('dob').value || '',
+    note: document.getElementById('note').value.trim(),
+    source: 'public_register',
+    registration_channel: new URLSearchParams(location.search).get('from') || 'link_or_qr',
+    welcome_discount_available: true,
+    welcome_discount_amount: 50,
+    welcome_voucher_code: voucherCode,
+    created_at: new Date().toISOString()
+  };
+
+  try {
+    // mode: 'no-cors' ทำให้ส่งเข้า Apps Script ได้ง่าย ไม่ติด CORS
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+
+    document.getElementById('formBox').style.display = 'none';
+    document.getElementById('successBox').style.display = 'block';
+    document.getElementById('voucherCode').textContent = voucherCode;
+  } catch(err) {
+    showErr('บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✅ ลงทะเบียนรับส่วนลด ฿50';
+  }
+}
+</script>
+</body>
+</html>
