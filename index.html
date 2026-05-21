@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Hair Salon Management System</title>
+<!-- saved from url=(0063)file:///C:/Users/PcZUseR69/Downloads/Jimmy_Hair_Studio_POS.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ladda POS</title>
 <style>
   /* ===== RESET & BASE ===== */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -393,20 +393,51 @@
 </head>
 <body>
 
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" style="display: none; min-height: 100vh; width: 100%; position: fixed; inset: 0px; z-index: 9999; align-items: center; justify-content: center; background: linear-gradient(135deg, rgb(126, 34, 206), rgb(192, 132, 252));">
+  <div style="background:#fff;border-radius:20px;padding:36px 32px;width:min(380px,92vw);box-shadow:0 20px 60px rgba(0,0,0,0.25);">
+    <div style="text-align:center;margin-bottom:24px;">
+      <div style="font-size:2.8rem;">✂️</div>
+      <h2 style="color:#7e22ce;font-size:1.3rem;font-weight:800;margin-top:8px;">ระบบจัดการร้านเสริมสวย</h2>
+      <p style="color:#6b7280;font-size:0.83rem;margin-top:4px;">กรุณาเข้าสู่ระบบ</p>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="display:block;font-size:0.83rem;font-weight:600;margin-bottom:5px;color:#1e1b4b;">ชื่อผู้ใช้</label>
+      <input id="login-username" type="text" placeholder="เช่น owner / jimmy / glam / ladda" autocomplete="username" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e9d5ff;font-size:0.9rem;outline:none;" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()">
+    </div>
+    <div style="margin-bottom:8px;">
+      <label style="display:block;font-size:0.83rem;font-weight:600;margin-bottom:5px;color:#1e1b4b;">รหัสผ่าน</label>
+      <input id="login-password" type="password" placeholder="รหัสผ่าน" autocomplete="current-password" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e9d5ff;font-size:0.9rem;outline:none;" onkeydown="if(event.key===&#39;Enter&#39;)doLogin()">
+    </div>
+    <div id="login-error" style="color:#dc2626;font-size:0.82rem;min-height:20px;margin-bottom:8px;"></div>
+    <button onclick="doLogin()" style="width:100%;padding:11px;background:#7e22ce;color:#fff;border:none;border-radius:10px;font-size:0.95rem;font-weight:700;cursor:pointer;">
+      🔑 เข้าสู่ระบบ
+    </button>
+    <div style="margin-top:20px;background:#f3e8ff;border-radius:10px;padding:12px 14px;font-size:0.78rem;color:#6b7280;">
+      <strong style="color:#7e22ce;">ชื่อผู้ใช้:</strong><br>
+      👑 <strong>owner</strong> — เจ้าของร้าน<br>
+      ✂️ <strong>jimmy</strong> — Jimmy Hair Studio<br>
+      💅 <strong>glam</strong> — Glam Studio<br>
+      🌸 <strong>ladda</strong> — Ladda
+    </div>
+  </div>
+</div>
+
 <!-- PUBLIC REGISTRATION SCREEN -->
 <div id="publicRegisterScreen" style="display:none;min-height:100vh;width:100%;align-items:center;justify-content:center;padding:24px;background:linear-gradient(135deg,#fdf4ff,#f3e8ff);">
   <div class="card" style="width:min(520px,96vw);margin:0;">
     <div style="text-align:center;margin-bottom:18px;">
-      <img id="publicBrandLogo" class="public-brand-logo" alt="โลโก้ร้าน">
+      <img id="publicBrandLogo" class="public-brand-logo" alt="โลโก้ร้าน" src="data:image/jpeg;base64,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">
       <h1 style="font-size:1.35rem;color:var(--primary-dark);margin-bottom:6px;">ลงทะเบียนลูกค้าใหม่</h1>
-      <p style="color:var(--text-muted);">รับส่วนลดทันที ฿50 ที่ <strong id="public-shop-name">ร้าน</strong></p>
+      <p style="color:var(--text-muted);">รับส่วนลดทันที ฿50 ที่ <strong id="public-shop-name">Ladda</strong></p>
     </div>
     <div id="public-register-form-wrap">
-      <div class="form-group"><label>ชื่อ-นามสกุล *</label><input type="text" id="reg-name" placeholder="ชื่อของคุณ"/></div>
-      <div class="form-group"><label>เบอร์โทร *</label><input type="tel" id="reg-phone" placeholder="08x-xxx-xxxx"/></div>
-      <div class="form-group"><label>อีเมล</label><input type="email" id="reg-email" placeholder="ไม่บังคับ"/></div>
+      <div class="form-group"><label>ชื่อ-นามสกุล *</label><input type="text" id="reg-name" placeholder="ชื่อของคุณ"></div>
+      <div class="form-group"><label>เบอร์โทร *</label><input type="tel" id="reg-phone" placeholder="08x-xxx-xxxx"></div>
+      <div class="form-group"><label>อีเมล</label><input type="email" id="reg-email" placeholder="ไม่บังคับ"></div>
       <div class="grid-2">
-        <div class="form-group"><label>วันเกิด</label><input type="date" id="reg-dob"/></div>
+        <div class="form-group"><label>วันเกิด</label><input type="date" id="reg-dob"></div>
         <div class="form-group"><label>เพศ</label><select id="reg-gender"><option value="หญิง">หญิง</option><option value="ชาย">ชาย</option><option value="อื่นๆ">อื่นๆ</option></select></div>
       </div>
       <div class="form-group"><label>หมายเหตุ</label><textarea id="reg-note" rows="2" placeholder="เช่น แพ้สีผม / ต้องการปรึกษา"></textarea></div>
@@ -417,10 +448,10 @@
 </div>
 
 <!-- SIDEBAR -->
-<aside id="sidebar">
+<aside id="sidebar" style="display: flex;">
   <div class="sidebar-logo">
-    <img id="sidebarLogoImg" class="brand-logo-img" alt="โลโก้ร้าน">
-    <div class="brand-title" id="sidebarBrandTitle">Jimmy Hair Studio</div>
+    <img id="sidebarLogoImg" class="brand-logo-img" alt="โลโก้ร้าน" src="data:image/jpeg;base64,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">
+    <div class="brand-title" id="sidebarBrandTitle">Ladda</div>
     <div class="brand-subtitle">ระบบจัดการร้านเสริมสวย</div>
   </div>
   <div class="branch-selector">
@@ -433,85 +464,85 @@
   </div>
   <nav>
     <div class="nav-section-label">เมนูหลัก</div>
-    <button class="nav-item active" onclick="showPage('dashboard')">
+    <button class="nav-item" onclick="showPage(&#39;dashboard&#39;)">
       <span class="icon">📊</span> แดชบอร์ด
     </button>
-    <button class="nav-item" onclick="showPage('pos')">
+    <button class="nav-item" onclick="showPage(&#39;pos&#39;)">
       <span class="icon">🧾</span> POS / ออกบิล
     </button>
     <div class="nav-section-label">ลูกค้า</div>
-    <button class="nav-item" onclick="showPage('crm')">
+    <button class="nav-item" onclick="showPage(&#39;crm&#39;)">
       <span class="icon">👤</span> ข้อมูลลูกค้า
     </button>
-    <button class="nav-item" onclick="showPage('loyalty')">
+    <button class="nav-item" onclick="showPage(&#39;loyalty&#39;)">
       <span class="icon">⭐</span> สะสมแต้ม / สมาชิก
     </button>
     <div class="nav-section-label">พนักงาน</div>
-    <button class="nav-item" onclick="showPage('commission')">
+    <button class="nav-item" onclick="showPage(&#39;commission&#39;)">
       <span class="icon">💰</span> คอมมิชชั่นช่าง
     </button>
     <div class="nav-section-label">การจัดการร้าน</div>
-    <button class="nav-item" onclick="showPage('registration')">
+    <button class="nav-item" onclick="showPage(&#39;registration&#39;)">
       <span class="icon">🔗</span> ลงทะเบียน / QR
     </button>
-    <button class="nav-item" onclick="showPage('cloud')">
+    <button class="nav-item" onclick="showPage(&#39;cloud&#39;)">
       <span class="icon">☁️</span> ออนไลน์ / Supabase
     </button>
-    <button class="nav-item" onclick="showPage('appointments')">
+    <button class="nav-item" onclick="showPage(&#39;appointments&#39;)">
       <span class="icon">📅</span> นัดหมาย
     </button>
-    <button class="nav-item" onclick="showPage('inventory')">
+    <button class="nav-item" onclick="showPage(&#39;inventory&#39;)">
       <span class="icon">📦</span> สต๊อกสินค้า
     </button>
     <div class="nav-section-label">รายงาน</div>
-    <button class="nav-item" onclick="showPage('report')">
+    <button class="nav-item active" onclick="showPage(&#39;report&#39;)">
       <span class="icon">📈</span> รายงานยอดขาย
     </button>
-    <button class="nav-item" onclick="showPage('tools')">
+    <button class="nav-item" onclick="showPage(&#39;tools&#39;)">
       <span class="icon">⚙️</span> เครื่องมือ / Backup
     </button>
   </nav>
 </aside>
 
 <!-- MAIN -->
-<div id="main">
+<div id="main" style="display: flex; flex-direction: column;">
   <header id="topbar">
-    <h1 id="pageTitle">📊 แดชบอร์ด</h1>
+    <h1 id="pageTitle">📈 รายงานยอดขาย</h1>
     <div class="topbar-info">
-      <span class="topbar-badge" id="userBadge" style="background:#d1fae5;color:#065f46;display:none;"></span>
-      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none;" onclick="logoutUser()">ออกจากระบบ</button>
-      <span class="topbar-badge" id="branchBadge">🏪 Jimmy Hair Studio</span>
-      <span class="topbar-date" id="topDate"></span>
+      <span class="topbar-badge" id="userBadge" style="background: rgb(209, 250, 229); color: rgb(6, 95, 70); display: inline-flex;">👤 เจ้าของร้าน · เจ้าของ</span>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" style="display: inline-flex;" onclick="logoutUser()">ออกจากระบบ</button>
+      <span class="topbar-badge" id="branchBadge">🏪 Ladda</span>
+      <span class="topbar-date" id="topDate">20 พ.ค. 2569</span>
     </div>
   </header>
 
   <div id="content">
 
     <!-- ===== DASHBOARD ===== -->
-    <div id="page-dashboard" class="page active">
+    <div id="page-dashboard" class="page">
       <div class="grid-4" style="margin-bottom:20px;">
         <div class="stat-card">
           <div class="stat-icon">💵</div>
           <div class="stat-label">ยอดขายวันนี้</div>
-          <div class="stat-value" id="dash-today-sales">฿0</div>
-          <div class="stat-sub" id="dash-today-count">0 บิล</div>
+          <div class="stat-value" id="dash-today-sales">฿3,800</div>
+          <div class="stat-sub" id="dash-today-count">3 บิล</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">📅</div>
           <div class="stat-label">ยอดขายเดือนนี้</div>
-          <div class="stat-value" id="dash-month-sales">฿0</div>
-          <div class="stat-sub" id="dash-month-count">0 บิล</div>
+          <div class="stat-value" id="dash-month-sales">฿3,800</div>
+          <div class="stat-sub" id="dash-month-count">3 บิล</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">👥</div>
           <div class="stat-label">ลูกค้าทั้งหมด</div>
-          <div class="stat-value" id="dash-customers">0</div>
-          <div class="stat-sub" id="dash-new-cust">ใหม่วันนี้ 0 คน</div>
+          <div class="stat-value" id="dash-customers">20</div>
+          <div class="stat-sub" id="dash-new-cust">ใหม่วันนี้ 5 คน</div>
         </div>
         <div class="stat-card">
           <div class="stat-icon">⭐</div>
           <div class="stat-label">แต้มสะสมรวม</div>
-          <div class="stat-value" id="dash-points">0</div>
+          <div class="stat-value" id="dash-points">552</div>
           <div class="stat-sub">แต้มสะสมทั้งสาขา</div>
         </div>
       </div>
@@ -520,21 +551,65 @@
         <div class="card">
           <div class="card-title">🧾 บิลล่าสุด</div>
           <div id="dash-recent-invoices">
-            <div class="empty-state"><div class="empty-icon">🧾</div>ยังไม่มีบิล</div>
-          </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.87rem;">
+        <div><strong>สุดใจ</strong><br>
+          <span style="color:var(--text-muted);font-size:.78rem;">20 พ.ค. 2569 22:22 · ช่างลัดดา</span>
+        </div>
+        <div style="font-weight:700;color:var(--primary-dark);">฿1,500</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.87rem;">
+        <div><strong>สุดใจ</strong><br>
+          <span style="color:var(--text-muted);font-size:.78rem;">20 พ.ค. 2569 22:21 · ช่างลัดดา</span>
+        </div>
+        <div style="font-weight:700;color:var(--primary-dark);">฿800</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.87rem;">
+        <div><strong>จิงใจ</strong><br>
+          <span style="color:var(--text-muted);font-size:.78rem;">20 พ.ค. 2569 22:18 · ช่างลัดดา</span>
+        </div>
+        <div style="font-weight:700;color:var(--primary-dark);">฿1,500</div>
+      </div></div>
         </div>
         <div class="card">
           <div class="card-title">💰 คอมมิชชั่นวันนี้</div>
           <div id="dash-commission-today">
-            <div class="empty-state"><div class="empty-icon">💰</div>ยังไม่มีข้อมูล</div>
-          </div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:.87rem;">
+        <div>
+          <strong>ช่างลัดดา</strong>
+          <span class="badge badge-purple" style="margin-left:6px;">
+            ช่างใหญ่
+          </span>
+          <br><span style="color:var(--text-muted);font-size:.78rem;">ยอด ฿3,800</span>
+        </div>
+        <div style="font-weight:700;color:var(--success);">+฿380</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:.87rem;">
+        <div>
+          <strong>น้องจอย</strong>
+          <span class="badge badge-green" style="margin-left:6px;">
+            ผู้ช่วย
+          </span>
+          <br><span style="color:var(--text-muted);font-size:.78rem;">ยอด ฿3,800</span>
+        </div>
+        <div style="font-weight:700;color:var(--success);">+฿114</div>
+      </div></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">🏪 สรุปยอดขายทุกสาขาวันนี้</div>
         <div class="grid-3" id="dash-branches">
-        </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏪</div>
+        <div class="stat-label">Ladda</div>
+        <div class="stat-value" style="font-size:1.3rem;">฿3,800</div>
+        <div class="stat-sub">3 บิลวันนี้</div>
+      </div></div>
+      </div>
+
+      <div class="card" id="dash-birthday-card">
+        <div class="card-title">🎂 วันเกิดลูกค้า</div>
+        <div id="dash-birthday-list"><div class="empty-state"><div class="empty-icon">🎂</div>ไม่มีวันเกิดในช่วง 7 วันนี้</div></div>
       </div>
     </div>
 
@@ -546,9 +621,11 @@
           <div class="card">
             <div class="card-title">🔍 ค้นหาลูกค้า</div>
             <div style="display:flex;gap:10px;margin-bottom:10px;">
-              <input type="text" id="pos-cust-search" placeholder="ชื่อ / เบอร์โทร" style="flex:1;padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);font-size:.9rem;outline:none;" oninput="searchPOSCustomer()"/>
-              <button class="btn btn-outline btn-sm" onclick="openModal('modal-add-cust-pos')">+ ลูกค้าใหม่</button>
+              <input type="text" id="pos-cust-search" placeholder="ชื่อ / เบอร์โทร" style="flex:1;padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);font-size:.9rem;outline:none;" oninput="searchPOSCustomer()">
+              <button class="btn btn-outline btn-sm" onclick="openModal(&#39;modal-add-cust-pos&#39;)">+ ลูกค้าใหม่</button>
+              <button class="btn btn-outline btn-sm" onclick="importGoogleSheetCustomers(false)" title="ดึงข้อมูลลูกค้าจาก Google Sheet">☁️ Sync</button>
             </div>
+            <div id="pos-cust-count" style="font-size:.75rem;color:var(--text-muted);margin-bottom:4px;">👥 ลูกค้าในระบบ 43 คน · ซิงค์อัตโนมัติ ✅</div>
             <div id="pos-cust-result" style="font-size:.85rem;color:var(--text-muted);margin-bottom:6px;"></div>
             <div id="pos-cust-selected" style="background:var(--primary-light);border-radius:8px;padding:8px 12px;display:none;margin-bottom:8px;">
               <strong>ลูกค้า:</strong> <span id="pos-cust-name-display">-</span>
@@ -563,26 +640,72 @@
               <span>💼 เลือกพนักงาน</span>
               <span style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="openStaffForm()">+ เพิ่มช่าง</button>
-                <button class="btn btn-outline btn-sm" onclick="openModal('modal-manage-staff');renderStaffManager();">แก้ไขช่าง</button>
+                <button class="btn btn-outline btn-sm" onclick="openModal(&#39;modal-manage-staff&#39;);renderStaffManager();">แก้ไขช่าง</button>
               </span>
             </div>
             <div class="form-group" style="margin-bottom:0">
-              <select id="pos-staff-select" style="width:100%;padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);font-size:.9rem;">
-                <option value="">-- เลือกช่าง --</option>
-              </select>
+              <select id="pos-staff-select" style="width:100%;padding:9px 13px;border-radius:9px;border:1.5px solid var(--border);font-size:.9rem;"><option value="">-- เลือกช่าง --</option><optgroup label="Jimmy Hair Studio"><option value="st0_1">ช่างนุ้ย (ช่างใหญ่ · ช่วยสาขา)</option><option value="st0_2">น้องมิ้น (ผู้ช่วย · ช่วยสาขา)</option></optgroup><optgroup label="Glam Studio Hair Salon"><option value="st1_1">ช่างแอน (ช่างใหญ่ · ช่วยสาขา)</option><option value="st1_2">น้องเบส (ผู้ช่วย · ช่วยสาขา)</option></optgroup><optgroup label="Ladda"><option value="st2_1">ช่างลัดดา (ช่างใหญ่)</option><option value="st2_2">น้องจอย (ผู้ช่วย)</option></optgroup></select>
             </div>
           </div>
 
           <div class="card">
             <div class="card-title" style="justify-content:space-between;">
-              <span>✂️ บริการ & สินค้า</span>
+              <span>✂️ บริการ &amp; สินค้า</span>
               <span style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="openServiceForm()">+ เพิ่มบริการ</button>
-                <button class="btn btn-outline btn-sm" onclick="openModal('modal-manage-services');renderServiceManager();">แก้ไขราคา</button>
+                <button class="btn btn-outline btn-sm" onclick="openModal(&#39;modal-manage-services&#39;);renderServiceManager();">แก้ไขราคา</button>
               </span>
             </div>
-            <div class="tab-bar" id="svc-tabs"></div>
-            <div class="service-grid" id="svc-grid"></div>
+            <div class="tab-bar" id="svc-tabs"><button class="tab-btn active" onclick="filterServices(&#39;ทั้งหมด&#39;,this)">ทั้งหมด</button><button class="tab-btn " onclick="filterServices(&#39;ตัดผม&#39;,this)">ตัดผม</button><button class="tab-btn " onclick="filterServices(&#39;ทำสีผม&#39;,this)">ทำสีผม</button><button class="tab-btn " onclick="filterServices(&#39;ดัดผม&#39;,this)">ดัดผม</button><button class="tab-btn " onclick="filterServices(&#39;ยืดผม&#39;,this)">ยืดผม</button><button class="tab-btn " onclick="filterServices(&#39;บำรุงผม&#39;,this)">บำรุงผม</button><button class="tab-btn " onclick="filterServices(&#39;สระ-จัดทรง&#39;,this)">สระ-จัดทรง</button><button class="tab-btn " onclick="filterServices(&#39;อื่นๆ&#39;,this)">อื่นๆ</button></div>
+            <div class="service-grid" id="svc-grid"><div class="service-btn" onclick="addToCart(&#39;s1&#39;)">
+      ตัดผม (ชาย)
+      <div class="svc-price">฿150</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s2&#39;)">
+      ตัดผม (หญิง)
+      <div class="svc-price">฿250</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s3&#39;)">
+      ทำสีผมแฟชั่น (สั้น)
+      <div class="svc-price">฿800</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s4&#39;)">
+      ทำสีผมแฟชั่น (ยาว)
+      <div class="svc-price">฿1,200</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s5&#39;)">
+      Highlight
+      <div class="svc-price">฿1,500</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s6&#39;)">
+      ดัดผม (สั้น)
+      <div class="svc-price">฿700</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s7&#39;)">
+      ดัดผม (ยาว)
+      <div class="svc-price">฿1,000</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s8&#39;)">
+      ยืดผม (สั้น)
+      <div class="svc-price">฿1,000</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s9&#39;)">
+      ยืดผม (ยาว)
+      <div class="svc-price">฿1,500</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s10&#39;)">
+      ทรีตเมนต์ผม
+      <div class="svc-price">฿400</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s11&#39;)">
+      นวดหนังศีรษะ
+      <div class="svc-price">฿300</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s12&#39;)">
+      Keratin Treatment
+      <div class="svc-price">฿1,200</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s13&#39;)">
+      สระผม + เป่าแห้ง
+      <div class="svc-price">฿200</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s14&#39;)">
+      จัดทรงพิเศษ
+      <div class="svc-price">฿350</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s15&#39;)">
+      ดูแลรากผม
+      <div class="svc-price">฿500</div>
+    </div><div class="service-btn" onclick="addToCart(&#39;s16&#39;)">
+      เคลือบเส้นผม
+      <div class="svc-price">฿600</div>
+    </div></div>
           </div>
         </div>
 
@@ -590,22 +713,20 @@
         <div>
           <div class="card" style="position:sticky;top:80px;">
             <div class="card-title">🛒 รายการในบิล</div>
-            <div id="cart-items">
-              <div class="empty-state" style="padding:20px 0;"><div class="empty-icon">🛒</div>ยังไม่มีรายการ</div>
-            </div>
+            <div id="cart-items"><div class="empty-state" style="padding:20px 0;"><div class="empty-icon">🛒</div>ยังไม่มีรายการ</div></div>
             <div class="cart-total" id="cart-total-area" style="display:none;">
               <div class="cart-total-row"><span>รวม</span><span id="cart-subtotal">฿0</span></div>
               <div class="cart-total-row">
                 <span>ส่วนลด</span>
                 <span>
-                  <input type="number" id="cart-discount" min="0" value="0" style="width:70px;padding:3px 7px;border-radius:6px;border:1.5px solid var(--border);font-size:.85rem;text-align:right;" oninput="renderCartTotal()"/>
+                  <input type="number" id="cart-discount" min="0" value="0" style="width:70px;padding:3px 7px;border-radius:6px;border:1.5px solid var(--border);font-size:.85rem;text-align:right;" oninput="renderCartTotal()">
                   &nbsp;฿
                 </span>
               </div>
               <div class="cart-total-row">
                 <span>ใช้แต้ม (1 แต้ม = ฿1)</span>
                 <span>
-                  <input type="number" id="cart-pts-use" min="0" value="0" style="width:70px;padding:3px 7px;border-radius:6px;border:1.5px solid var(--border);font-size:.85rem;text-align:right;" oninput="renderCartTotal()"/>
+                  <input type="number" id="cart-pts-use" min="0" value="0" style="width:70px;padding:3px 7px;border-radius:6px;border:1.5px solid var(--border);font-size:.85rem;text-align:right;" oninput="renderCartTotal()">
                   &nbsp;pts
                 </span>
               </div>
@@ -620,7 +741,7 @@
                 <option value="QR / PromptPay">QR / PromptPay</option>
               </select>
             </div>
-            <button class="btn btn-success btn-block" onclick="checkout()" style="margin-top:8px;">✅ ชำระเงิน & ออกใบเสร็จ</button>
+            <button class="btn btn-success btn-block" onclick="checkout()" style="margin-top:8px;">✅ ชำระเงิน &amp; ออกใบเสร็จ</button>
             <button class="btn btn-outline btn-block" onclick="clearCart()" style="margin-top:8px;">🗑 ล้างรายการ</button>
           </div>
         </div>
@@ -643,11 +764,11 @@
         <h3>👤 ข้อมูลลูกค้า</h3>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
           <button class="btn btn-success" onclick="importGoogleSheetCustomers()">⬇️ ดึงลูกค้าจาก Google Sheet</button>
-          <button class="btn btn-primary" onclick="openModal('modal-add-customer')">+ เพิ่มลูกค้าใหม่</button>
+          <button class="btn btn-primary" onclick="openModal(&#39;modal-add-customer&#39;)">+ เพิ่มลูกค้าใหม่</button>
         </div>
       </div>
       <div class="search-bar">
-        <input type="text" id="crm-search" placeholder="🔍 ค้นหาชื่อ / เบอร์โทร / อีเมล" oninput="renderCRM()"/>
+        <input type="text" id="crm-search" placeholder="🔍 ค้นหาชื่อ / เบอร์โทร / อีเมล" oninput="renderCRM()">
       </div>
       <div class="card">
         <div class="table-wrap">
@@ -659,7 +780,207 @@
                 <th>ประวัติบริการ</th><th>Actions</th>
               </tr>
             </thead>
-            <tbody id="crm-tbody"></tbody>
+            <tbody id="crm-tbody"><tr>
+      <td>1</td>
+      <td><strong>ซัน</strong></td>
+      <td>0991597826</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp6g2untrdu4mt&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp6g2untrdu4mt&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>2</td>
+      <td><strong>พีะงพงษ์ ศรีษะน้อย</strong></td>
+      <td>0654301654</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp7r2jo6cacyhu&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp7r2jo6cacyhu&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>3</td>
+      <td><strong>ทิพวัลย์ กันไพร</strong></td>
+      <td>0903909845</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp7q1ykv3q5k6t&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp7q1ykv3q5k6t&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>4</td>
+      <td><strong>ภัคจิราภรณ์ ขจรนาม</strong></td>
+      <td>0815082401</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp7pdecupg6bt7&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp7pdecupg6bt7&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>5</td>
+      <td><strong>วิไลลักษ  ฐานวิเศษ</strong></td>
+      <td>0934469460</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp7j00bmcp7yi4&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp7j00bmcp7yi4&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>6</td>
+      <td><strong>นริศรา นามพิลา</strong></td>
+      <td>0928321866</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp75v3tzs424ll&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp75v3tzs424ll&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>7</td>
+      <td><strong>พัสตราภรณ์ ใหม่เมธี</strong></td>
+      <td>66949795199</td>
+      <td>Patra_puy@hotmail.com</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">40</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp761maq0ffw7q&#39;)">📋 1 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp761maq0ffw7q&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>8</td>
+      <td><strong>8888</strong></td>
+      <td>0929163641</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp6gbgtm2fzj6s&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp6gbgtm2fzj6s&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>9</td>
+      <td><strong>ซัน</strong></td>
+      <td>0991597826</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mp75tw6acant81&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mp75tw6acant81&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>10</td>
+      <td><strong>หนัง</strong></td>
+      <td>0925463365</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">60</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mparl2erebhi2x&#39;)">📋 1 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mparl2erebhi2x&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>11</td>
+      <td><strong>789</strong></td>
+      <td>0945635566</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mparm14blf74tl&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mparm14blf74tl&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>12</td>
+      <td><strong>H</strong></td>
+      <td>936548856</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpdo2386owf3&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpdo2386owf3&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>13</td>
+      <td><strong>น้ำ</strong></td>
+      <td>969876655</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpdo2386nhw7&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpdo2386nhw7&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>14</td>
+      <td><strong>จิงใจ</strong></td>
+      <td>979876655</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">60</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpdo2386d3f2&#39;)">📋 1 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpdo2386d3f2&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>15</td>
+      <td><strong>มีตัง</strong></td>
+      <td>984566633</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpdokompaugo&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpdokompaugo&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>16</td>
+      <td><strong>ใส่ใจ</strong></td>
+      <td>0896546696</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpdpfudzttzp&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpdpfudzttzp&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>17</td>
+      <td><strong>สุดใจ</strong></td>
+      <td>0986548899</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">142</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpe7kism76sr&#39;)">📋 2 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpe7kism76sr&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>18</td>
+      <td><strong>สุดใจ</strong></td>
+      <td>986548899</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpe7zzd95ucs&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpe7zzd95ucs&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>19</td>
+      <td><strong>พลัง</strong></td>
+      <td>984658793</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpe7zzd9myh9&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpe7zzd9myh9&#39;)">🗑</button></td>
+    </tr><tr>
+      <td>20</td>
+      <td><strong>ตูม</strong></td>
+      <td>991468897</td>
+      <td>-</td>
+      <td>Ladda</td>
+      <td><strong style="color:var(--primary-dark)">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showCustHistory(&#39;mpe9tn6434l4&#39;)">📋 0 ครั้ง</button></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteCustomer(&#39;mpe9tn6434l4&#39;)">🗑</button></td>
+    </tr></tbody>
           </table>
         </div>
       </div>
@@ -668,9 +989,9 @@
     <!-- ===== LOYALTY ===== -->
     <div id="page-loyalty" class="page">
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('loyalty','points')">⭐ แต้มสะสม</button>
-        <button class="tab-btn" onclick="switchTab('loyalty','vouchers')">🎟️ คูปอง/โปรโมชัน</button>
-        <button class="tab-btn" onclick="switchTab('loyalty','referral')">🤝 แนะนำเพื่อน</button>
+        <button class="tab-btn active" onclick="switchTab(&#39;loyalty&#39;,&#39;points&#39;)">⭐ แต้มสะสม</button>
+        <button class="tab-btn" onclick="switchTab(&#39;loyalty&#39;,&#39;vouchers&#39;)">🎟️ คูปอง/โปรโมชัน</button>
+        <button class="tab-btn" onclick="switchTab(&#39;loyalty&#39;,&#39;referral&#39;)">🤝 แนะนำเพื่อน</button>
       </div>
 
       <div class="tab-content active" id="loyalty-tab-points">
@@ -692,7 +1013,147 @@
               <thead>
                 <tr><th>#</th><th>ชื่อลูกค้า</th><th>เบอร์โทร</th><th>แต้มสะสม</th><th>ระดับสมาชิก</th><th>ประวัติแต้ม</th></tr>
               </thead>
-              <tbody id="loyalty-tbody"></tbody>
+              <tbody id="loyalty-tbody"><tr>
+      <td>1</td>
+      <td><strong>ซัน</strong></td>
+      <td>0991597826</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp6g2untrdu4mt&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>2</td>
+      <td><strong>พีะงพงษ์ ศรีษะน้อย</strong></td>
+      <td>0654301654</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp7r2jo6cacyhu&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>3</td>
+      <td><strong>ทิพวัลย์ กันไพร</strong></td>
+      <td>0903909845</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp7q1ykv3q5k6t&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>4</td>
+      <td><strong>ภัคจิราภรณ์ ขจรนาม</strong></td>
+      <td>0815082401</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp7pdecupg6bt7&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>5</td>
+      <td><strong>วิไลลักษ  ฐานวิเศษ</strong></td>
+      <td>0934469460</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp7j00bmcp7yi4&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>6</td>
+      <td><strong>นริศรา นามพิลา</strong></td>
+      <td>0928321866</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp75v3tzs424ll&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>7</td>
+      <td><strong>พัสตราภรณ์ ใหม่เมธี</strong></td>
+      <td>66949795199</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">40</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp761maq0ffw7q&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>8</td>
+      <td><strong>8888</strong></td>
+      <td>0929163641</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp6gbgtm2fzj6s&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>9</td>
+      <td><strong>ซัน</strong></td>
+      <td>0991597826</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mp75tw6acant81&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>10</td>
+      <td><strong>หนัง</strong></td>
+      <td>0925463365</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">60</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mparl2erebhi2x&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>11</td>
+      <td><strong>789</strong></td>
+      <td>0945635566</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mparm14blf74tl&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>12</td>
+      <td><strong>H</strong></td>
+      <td>936548856</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpdo2386owf3&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>13</td>
+      <td><strong>น้ำ</strong></td>
+      <td>969876655</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">0</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpdo2386nhw7&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>14</td>
+      <td><strong>จิงใจ</strong></td>
+      <td>979876655</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">60</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpdo2386d3f2&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>15</td>
+      <td><strong>มีตัง</strong></td>
+      <td>984566633</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpdokompaugo&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>16</td>
+      <td><strong>ใส่ใจ</strong></td>
+      <td>0896546696</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpdpfudzttzp&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>17</td>
+      <td><strong>สุดใจ</strong></td>
+      <td>0986548899</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">142</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpe7kism76sr&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>18</td>
+      <td><strong>สุดใจ</strong></td>
+      <td>986548899</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpe7zzd95ucs&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>19</td>
+      <td><strong>พลัง</strong></td>
+      <td>984658793</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpe7zzd9myh9&#39;)">📋 ดูประวัติ</button></td>
+    </tr><tr>
+      <td>20</td>
+      <td><strong>ตูม</strong></td>
+      <td>991468897</td>
+      <td><strong style="color:var(--primary-dark);font-size:1rem;">50</strong></td>
+      <td><span class="badge badge-orange">🌸 Bronze</span></td>
+      <td><button class="btn btn-sm btn-outline" onclick="showPtsHistory(&#39;mpe9tn6434l4&#39;)">📋 ดูประวัติ</button></td>
+    </tr></tbody>
             </table>
           </div>
         </div>
@@ -701,7 +1162,7 @@
       <div class="tab-content" id="loyalty-tab-vouchers">
         <div class="section-header">
           <h3>🎟️ คูปอง / โปรโมชัน</h3>
-          <button class="btn btn-primary" onclick="openModal('modal-add-voucher')">+ สร้างคูปอง</button>
+          <button class="btn btn-primary" onclick="openModal(&#39;modal-add-voucher&#39;)">+ สร้างคูปอง</button>
         </div>
         <div class="card">
           <div class="table-wrap">
@@ -709,7 +1170,319 @@
               <thead>
                 <tr><th>โค้ด</th><th>ชื่อโปรโมชัน</th><th>ส่วนลด</th><th>ยอดขั้นต่ำ</th><th>วันหมดอายุ</th><th>สถานะ</th><th>Actions</th></tr>
               </thead>
-              <tbody id="voucher-tbody"></tbody>
+              <tbody id="voucher-tbody"><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">REF-MMB9</strong></td>
+      <td>ส่วนลดแนะนำเพื่อน สำหรับ 22</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp4t2leo59p4&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-T3GOW</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - ลัดดา</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp4vg4ltifsk&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp6g0wp71roh3v&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-7826</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp6g2untnx8sct&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-5199</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp6h343xrjnxmr&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp6h71amlebctg&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-7826</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp6hs8zuh7skdd&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-1654</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp7r2jo9xbqmg7&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-9845</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp7q1ykx2kmmyk&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-2401</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp7pdecwj05sh9&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-9460</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp7j00bn2qhmal&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-1866</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp75v3u1f260eg&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-5199</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp761maq8uw3eb&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp6gbgtnon4plt&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-7826</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp75tw6a5wgsrg&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp8lta1bbh4ih0&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp94n9glmn29qu&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp94pf4dfn1jeu&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mp94v8hywicvov&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3641</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpajuxw8nisbol&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-VWYJW</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - uklkl</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpal2auvvqwf&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-3365</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mparl2erkt1fli&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-5566</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mparm14bf38iic&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6MHH7</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - สมชาย</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo2386c0kl&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6SQ7W</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - Jimmy</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo2386hbqi&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6O854</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - F</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo2386k4tx&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6YH2Z</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - H</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo2386690k&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6OWF3</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - H</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo23861mpn&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6NHW7</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - น้ำ</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo2386hoi9&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-6D3F2</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - จิงใจ</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdo2386j19u&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-2RUOC</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - F9</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdobdo2r79t&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-LJ9Q8</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - มีสุข</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdodjgliorg&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-PAUGO</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - มีตัง</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdokomplj8q&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-1EW21</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - สวย</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpdpozk1w7up&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-7Q9E3</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - เสียง</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpe7awn7m2ty&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-95UCS</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - สุดใจ</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpe7zzd9zbn8&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-9MYH9</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - พลัง</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpe7zzd96c2y&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-ZMUR1</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - kkk</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpe8oilzldyl&#39;)">🗑</button></td>
+    </tr><tr>
+      <td><strong style="font-family:monospace;background:var(--primary-light);padding:3px 8px;border-radius:5px;">NEW50-434L4</strong></td>
+      <td>ส่วนลดลูกค้าใหม่ ฿50 - ตูม</td>
+      <td>฿50</td>
+      <td>-</td>
+      <td>-</td>
+      <td><span class="badge badge-green">ใช้งานได้</span></td>
+      <td><button class="btn btn-sm btn-danger" onclick="deleteVoucher(&#39;mpe9tn65e3h1&#39;)">🗑</button></td>
+    </tr></tbody>
             </table>
           </div>
         </div>
@@ -724,14 +1497,19 @@
           </div>
           <div class="section-header">
             <h3>บันทึกการแนะนำเพื่อน</h3>
-            <button class="btn btn-primary" onclick="openModal('modal-add-referral')">+ บันทึกการแนะนำ</button>
+            <button class="btn btn-primary" onclick="openModal(&#39;modal-add-referral&#39;)">+ บันทึกการแนะนำ</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr><th>ลูกค้าเก่า (ผู้แนะนำ)</th><th>ลูกค้าใหม่</th><th>วันที่</th><th>สถานะ</th></tr>
               </thead>
-              <tbody id="referral-tbody"></tbody>
+              <tbody id="referral-tbody"><tr>
+      <td>1</td>
+      <td>22</td>
+      <td>14 พ.ค. 2569</td>
+      <td><span class="badge badge-green">✅ สำเร็จ</span></td>
+    </tr></tbody>
             </table>
           </div>
         </div>
@@ -741,29 +1519,54 @@
     <!-- ===== COMMISSION ===== -->
     <div id="page-commission" class="page">
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('commission','daily')">📅 รายวัน</button>
-        <button class="tab-btn" onclick="switchTab('commission','monthly')">📆 รายเดือน</button>
-        <button class="tab-btn" onclick="switchTab('commission','cross')">🤝 คอมช่างช่วย</button>
-        <button class="tab-btn" onclick="switchTab('commission','payroll')">🧾 สรุปเงินเดือน</button>
-        <button class="tab-btn" onclick="switchTab('commission','rules')">⚙️ กติกาคอมมิชชั่น</button>
+        <button class="tab-btn active" onclick="switchTab(&#39;commission&#39;,&#39;daily&#39;)">📅 รายวัน</button>
+        <button class="tab-btn" onclick="switchTab(&#39;commission&#39;,&#39;monthly&#39;)">📆 รายเดือน</button>
+        <button class="tab-btn" onclick="switchTab(&#39;commission&#39;,&#39;cross&#39;)">🤝 คอมช่างช่วย</button>
+        <button class="tab-btn" onclick="switchTab(&#39;commission&#39;,&#39;payroll&#39;)">🧾 สรุปเงินเดือน</button>
+        <button class="tab-btn" onclick="switchTab(&#39;commission&#39;,&#39;rules&#39;)">⚙️ กติกาคอมมิชชั่น</button>
       </div>
 
       <div class="tab-content active" id="commission-tab-daily">
         <div class="card">
           <div class="card-title">📅 เลือกวันที่ดูคอมมิชชั่น</div>
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-            <input type="date" id="comm-date" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderCommissionDaily()"/>
+            <input type="date" id="comm-date" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderCommissionDaily()">
             <button class="btn btn-primary" onclick="renderCommissionDaily()">🔍 ดูข้อมูล</button>
           </div>
         </div>
-        <div id="comm-daily-result"></div>
+        <div id="comm-daily-result">
+    <div class="card">
+      <div class="card-title">📅 20 พ.ค. 2569 — ยอดรวมทั้งวัน: ฿3,800</div>
+      
+          <div class="comm-card">
+            <h4>ช่างลัดดา <span class="badge badge-purple">ช่างใหญ่</span></h4>
+            <div class="comm-detail">📋 ยอดของช่าง ฿3,800 × 10%</div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;">
+              <span style="font-size:.85rem;color:var(--text-muted);">คอมมิชชั่นวันนี้</span>
+              <strong style="font-size:1.1rem;color:var(--success);">+฿380</strong>
+            </div>
+            
+              <div style="font-size:.82rem;color:var(--text-muted);margin-top:4px;">
+                บิลที่ทำ: จิงใจ (฿1,500), สุดใจ (฿800), สุดใจ (฿1,500)
+              </div>
+          </div>
+          <div class="comm-card">
+            <h4>น้องจอย <span class="badge badge-green">ผู้ช่วย</span></h4>
+            <div class="comm-detail">📋 ยอดรวมร้าน ฿3,800 × 3% (ยอดเกิน ฿3,000 ✅)</div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;">
+              <span style="font-size:.85rem;color:var(--text-muted);">คอมมิชชั่นวันนี้</span>
+              <strong style="font-size:1.1rem;color:var(--success);">+฿114</strong>
+            </div>
+            
+          </div>
+    </div></div>
       </div>
 
       <div class="tab-content" id="commission-tab-monthly">
         <div class="card">
           <div class="card-title">📆 เลือกเดือน</div>
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-            <input type="month" id="comm-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderCommissionMonthly()"/>
+            <input type="month" id="comm-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderCommissionMonthly()">
             <button class="btn btn-primary" onclick="renderCommissionMonthly()">🔍 ดูข้อมูล</button>
           </div>
         </div>
@@ -774,7 +1577,7 @@
         <div class="card">
           <div class="card-title">🤝 เลือกเดือนดูคอมช่างช่วยสาขา</div>
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-            <input type="month" id="comm-cross-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderCrossBranchCommission()"/>
+            <input type="month" id="comm-cross-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderCrossBranchCommission()">
             <button class="btn btn-primary" onclick="renderCrossBranchCommission()">🔍 ดูคอมช่างช่วย</button>
           </div>
         </div>
@@ -785,7 +1588,7 @@
         <div class="card">
           <div class="card-title">🧾 เลือกเดือนสรุปเงินเดือน + คอม</div>
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
-            <input type="month" id="comm-payroll-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderPayrollSummary()"/>
+            <input type="month" id="comm-payroll-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderPayrollSummary()">
             <button class="btn btn-primary" onclick="renderPayrollSummary()">🔍 ดูสรุปเงินเดือน</button>
             <button class="btn btn-success" onclick="exportPayrollCSV()">📤 Export CSV</button>
           </div>
@@ -807,7 +1610,7 @@
             <h4>🧴 ผู้ช่วยช่าง / ช่างสระไดร์ (Junior Stylist)</h4>
             <div class="comm-detail">💰 เงินเดือน: <strong>฿12,000</strong></div>
             <div class="comm-detail">📊 คอมมิชชั่น: <strong>3%</strong> ของยอดรวมทั้งวัน <strong>เฉพาะเมื่อยอดรวมวันนั้น ≥ ฿3,000</strong></div>
-            <div class="comm-detail">📌 ถ้ายอดวันนั้น < ฿3,000 → ไม่ได้คอมมิชชั่น</div>
+            <div class="comm-detail">📌 ถ้ายอดวันนั้น &lt; ฿3,000 → ไม่ได้คอมมิชชั่น</div>
             <div class="comm-detail">📌 ตัวอย่าง: ยอดวัน ฿5,000 → คอมมิชชั่น ฿150 | ยอดวัน ฿2,500 → ฿0</div>
           </div>
         </div>
@@ -819,23 +1622,23 @@
     <div id="page-appointments" class="page">
       <div class="section-header">
         <h3>📅 ระบบนัดหมายลูกค้า</h3>
-        <button class="btn btn-primary" onclick="openModal('modal-add-appointment')">+ เพิ่มนัดหมาย</button>
+        <button class="btn btn-primary" onclick="openModal(&#39;modal-add-appointment&#39;)">+ เพิ่มนัดหมาย</button>
       </div>
       <div class="card">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
-          <input type="date" id="appt-date-filter" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderAppointments()"/>
+          <input type="date" id="appt-date-filter" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderAppointments()">
           <select id="appt-status-filter" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;" onchange="renderAppointments()">
             <option value="">ทุกสถานะ</option>
             <option value="รอนัด">รอนัด</option>
             <option value="มาแล้ว">มาแล้ว</option>
             <option value="ยกเลิก">ยกเลิก</option>
           </select>
-          <button class="btn btn-outline" onclick="document.getElementById('appt-date-filter').value='';renderAppointments();">ล้างตัวกรอง</button>
+          <button class="btn btn-outline" onclick="document.getElementById(&#39;appt-date-filter&#39;).value=&#39;&#39;;renderAppointments();">ล้างตัวกรอง</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>วันเวลา</th><th>ลูกค้า</th><th>เบอร์โทร</th><th>บริการ</th><th>ช่าง</th><th>สถานะ</th><th>โน้ต</th><th>Actions</th></tr></thead>
-            <tbody id="appt-tbody"></tbody>
+            <tbody id="appt-tbody"><tr><td colspan="8"><div class="empty-state"><div class="empty-icon">📅</div>ยังไม่มีนัดหมาย</div></td></tr></tbody>
           </table>
         </div>
       </div>
@@ -845,18 +1648,32 @@
     <div id="page-inventory" class="page">
       <div class="section-header">
         <h3>📦 สต๊อกสินค้า / วัสดุสิ้นเปลือง</h3>
-        <button class="btn btn-primary" onclick="openModal('modal-add-stock')">+ เพิ่มสินค้า</button>
+        <button class="btn btn-primary" onclick="openModal(&#39;modal-add-stock&#39;)">+ เพิ่มสินค้า</button>
       </div>
       <div class="grid-3" style="margin-bottom:20px;">
-        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-label">รายการทั้งหมด</div><div class="stat-value" id="stock-total-items">0</div></div>
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-label">รายการทั้งหมด</div><div class="stat-value" id="stock-total-items">1</div></div>
         <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-label">ใกล้หมด</div><div class="stat-value" id="stock-low-items">0</div></div>
-        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">มูลค่าสต๊อก</div><div class="stat-value" id="stock-total-value">฿0</div></div>
+        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">มูลค่าสต๊อก</div><div class="stat-value" id="stock-total-value">฿1,400</div></div>
       </div>
       <div class="card">
         <div class="table-wrap">
           <table>
             <thead><tr><th>#</th><th>สินค้า</th><th>หมวด</th><th>คงเหลือ</th><th>จุดเตือน</th><th>ต้นทุน/หน่วย</th><th>มูลค่า</th><th>สถานะ</th><th>Actions</th></tr></thead>
-            <tbody id="stock-tbody"></tbody>
+            <tbody id="stock-tbody"><tr>
+      <td>1</td>
+      <td><strong>น้ำยายืดผม</strong></td>
+      <td>เคมี</td>
+      <td><strong>4</strong></td>
+      <td>2</td>
+      <td>฿350</td>
+      <td><strong>฿1,400</strong></td>
+      <td><span class="badge badge-green">พร้อมใช้</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline" onclick="adjustStock(&#39;mp4sj0hfnxtg&#39;,-1)">−</button>
+        <button class="btn btn-sm btn-outline" onclick="adjustStock(&#39;mp4sj0hfnxtg&#39;,1)">+</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteStockItem(&#39;mp4sj0hfnxtg&#39;)">🗑</button>
+      </td>
+    </tr></tbody>
           </table>
         </div>
       </div>
@@ -874,8 +1691,8 @@
             <div style="font-size:2.2rem;font-weight:900;">ลด ฿50</div>
             <div style="font-size:.85rem;opacity:.9;">ระบบจะสร้างคูปอง NEW50 ให้อัตโนมัติ</div>
           </div>
-          <div class="form-group"><label>URL เว็บของโปรแกรม</label><input id="reg-base-url" oninput="generateRegistrationLink()" placeholder="เช่น https://your-salon.vercel.app"/></div>
-          <div class="form-group"><label>ลิงก์สำหรับแปะโพสต์เพจ</label><input id="reg-final-link" readonly/></div>
+          <div class="form-group"><label>URL เว็บของโปรแกรม</label><input id="reg-base-url" oninput="generateRegistrationLink()" placeholder="เช่น https://your-salon.vercel.app"></div>
+          <div class="form-group"><label>ลิงก์สำหรับแปะโพสต์เพจ</label><input id="reg-final-link" readonly=""></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="copyRegistrationLink()">📋 Copy ลิงก์</button>
             <button class="btn btn-outline" onclick="openRegistrationPreview()">👁️ ดูหน้าลงทะเบียน</button>
@@ -883,42 +1700,179 @@
         </div>
         <div class="card" style="text-align:center;">
           <div class="card-title">📱 QR Code หน้าร้าน</div>
-          <img id="reg-qr-img" alt="Registration QR" style="width:220px;height:220px;border:1.5px solid var(--border);border-radius:12px;padding:8px;background:#fff;"/>
+          <img id="reg-qr-img" alt="Registration QR" style="width:220px;height:220px;border:1.5px solid var(--border);border-radius:12px;padding:8px;background:#fff;" src="./Ladda POS_files/saved_resource">
           <p style="font-size:.85rem;color:var(--text-muted);margin-top:12px;line-height:1.7;">พิมพ์ QR นี้ติดหน้าเคาน์เตอร์ ลูกค้าสแกนแล้วลงทะเบียนได้เอง</p>
         </div>
       </div>
       <div class="card">
         <div class="card-title">👥 ลูกค้าที่ลงทะเบียนรับส่วนลด ฿50</div>
-        <div class="table-wrap"><table><thead><tr><th>ชื่อ</th><th>เบอร์</th><th>สาขา</th><th>โค้ดส่วนลด</th><th>วันที่</th><th>สถานะ</th></tr></thead><tbody id="registration-tbody"></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>ชื่อ</th><th>เบอร์</th><th>สาขา</th><th>โค้ดส่วนลด</th><th>วันที่</th><th>สถานะ</th></tr></thead><tbody id="registration-tbody"><tr><td><strong>ตูม</strong></td><td>991468897</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-434L4</span></td><td>21 พ.ค. 2569 11:22</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>kkk</strong></td><td>996547781</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-ZMUR1</span></td><td>21 พ.ค. 2569 10:50</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>พลัง</strong></td><td>984658793</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-9MYH9</span></td><td>21 พ.ค. 2569 10:30</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>สุดใจ</strong></td><td>986548899</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-95UCS</span></td><td>21 พ.ค. 2569 10:20</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>เสียง</strong></td><td>889364455</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-7Q9E3</span></td><td>21 พ.ค. 2569 02:17</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>สวย</strong></td><td>951658894</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-1EW21</span></td><td>21 พ.ค. 2569 01:59</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>มีตัง</strong></td><td>984566633</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-PAUGO</span></td><td>21 พ.ค. 2569 01:28</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>มีสุข</strong></td><td>957893325</td><td>Glam Studio Hair Salon</td><td><span class="badge badge-purple">NEW50-LJ9Q8</span></td><td>21 พ.ค. 2569 01:22</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>F9</strong></td><td>981263354</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-2RUOC</span></td><td>21 พ.ค. 2569 01:20</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>จิงใจ</strong></td><td>979876655</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-6D3F2</span></td><td>21 พ.ค. 2569 01:13</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>น้ำ</strong></td><td>969876655</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-6NHW7</span></td><td>21 พ.ค. 2569 00:46</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>H</strong></td><td>936548856</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-6OWF3</span></td><td>19 พ.ค. 2569 09:09</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>H</strong></td><td>964561123</td><td>Glam Studio Hair Salon</td><td><span class="badge badge-purple">NEW50-6YH2Z</span></td><td>19 พ.ค. 2569 09:08</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>F</strong></td><td>951236654</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-6O854</span></td><td>19 พ.ค. 2569 09:07</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>Jimmy</strong></td><td>929163641</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-6SQ7W</span></td><td>19 พ.ค. 2569 08:43</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>789</strong></td><td>0945635566</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-5566</span></td><td>18 พ.ค. 2569 12:30</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>หนัง</strong></td><td>0925463365</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-3365</span></td><td>18 พ.ค. 2569 12:29</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>uklkl</strong></td><td>00929163641</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-VWYJW</span></td><td>18 พ.ค. 2569 09:26</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>สมชาย</strong></td><td>812345678</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-6MHH7</span></td><td>18 พ.ค. 2569 00:00</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>พีะงพงษ์ ศรีษะน้อย</strong></td><td>0654301654</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-1654</span></td><td>16 พ.ค. 2569 09:24</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>ทิพวัลย์ กันไพร</strong></td><td>0903909845</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-9845</span></td><td>16 พ.ค. 2569 09:23</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>ภัคจิราภรณ์ ขจรนาม</strong></td><td>0815082401</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-2401</span></td><td>16 พ.ค. 2569 09:01</td><td><span class="badge badge-red">ใช้แล้ว</span></td></tr><tr><td><strong>วิไลลักษ  ฐานวิเศษ</strong></td><td>0934469460</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-9460</span></td><td>16 พ.ค. 2569 06:05</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>นริศรา นามพิลา</strong></td><td>0928321866</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-1866</span></td><td>15 พ.ค. 2569 23:58</td><td><span class="badge badge-red">ใช้แล้ว</span></td></tr><tr><td><strong>พัสตราภรณ์ ใหม่เมธี</strong></td><td>66949795199</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-5199</span></td><td>15 พ.ค. 2569 12:24</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>พัสตราภรณ์ ใหม่เมธี</strong></td><td>66949795199</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-5199</span></td><td>15 พ.ค. 2569 12:24</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>จิมมี่</strong></td><td>0929163641</td><td>Glam Studio Hair Salon</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>จิมมี่</strong></td><td>0929163641</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>8888</strong></td><td>0929163641</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>เก๋าลัด</strong></td><td>0929163641</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>หมอลำ</strong></td><td>0929163641</td><td>Glam Studio Hair Salon</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>หนัง</strong></td><td>0929163641</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>Pochchara Jareanying</strong></td><td>0929163641</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>iopyiop</strong></td><td>0929163641</td><td>Glam Studio Hair Salon</td><td><span class="badge badge-purple">NEW50-3641</span></td><td>15 พ.ค. 2569 11:54</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>ลัดดา</strong></td><td>0991597826</td><td>Jimmy Hair Studio</td><td><span class="badge badge-purple">NEW50-T3GOW</span></td><td>14 พ.ค. 2569 09:30</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>ซัน</strong></td><td>0991597826</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-7826</span></td><td>14 พ.ค. 2569 09:30</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>ซันนี่</strong></td><td>0991597826</td><td>Glam Studio Hair Salon</td><td><span class="badge badge-purple">NEW50-7826</span></td><td>14 พ.ค. 2569 09:30</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr><tr><td><strong>ซัน</strong></td><td>0991597826</td><td>Ladda</td><td><span class="badge badge-purple">NEW50-7826</span></td><td>14 พ.ค. 2569 09:30</td><td><span class="badge badge-green">ยังใช้ได้</span></td></tr></tbody></table></div>
       </div>
     </div>
 
     <!-- ===== CLOUD ===== -->
     <div id="page-cloud" class="page">
       <div class="section-header"><h3>☁️ ออนไลน์ / Supabase</h3></div>
+
+      <!-- ===== REALTIME INVOICE SYNC CARD ===== -->
+      <div class="card" style="border:2px solid var(--primary);background:linear-gradient(135deg,#fdf4ff,#f3e8ff);">
+        <div class="card-title" style="font-size:1.1rem;">📡 ยอดขายสาขา — Realtime (Google Sheet)</div>
+        <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:14px;">
+          เครื่องสาขาจะ <strong>ส่งบิลขึ้น Google Sheet ทันทีหลัง checkout</strong><br>
+          เครื่องแม่จะ <strong>ดึงบิลใหม่อัตโนมัติทุก 15 วินาที</strong> (ไม่ต้อง refresh)<br>
+          สถานะ: <span id="inv-realtime-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#34d399;margin-right:4px;vertical-align:middle;animation:blink 1.5s infinite;"></span>
+          <span id="inv-realtime-label">กำลังเริ่มต้น...</span>
+        </p>
+        <style>@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }</style>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <button class="btn btn-primary" onclick="syncInvoicesFromSheet(false)">🔄 ดึงบิลใหม่ทันที</button>
+          <button class="btn btn-outline" onclick="renderSheetInvoiceLive()">📊 ดูยอดขายทุกสาขา</button>
+          <button class="btn btn-success owner-only" onclick="ownerPullAllBranches()" style="display:none;">⬇️ ดึงข้อมูลทุกสาขา (Owner)</button>
+        </div>
+        <div id="cloud-inv-status" style="font-size:.85rem;color:var(--text-muted);margin-bottom:14px;">รอการ sync...</div>
+
+        <!-- ===== OWNER MASTER DASHBOARD ===== -->
+        <div id="owner-master-panel" class="owner-only" style="display:none;">
+          <div style="background:linear-gradient(135deg,#7e22ce,#c084fc);border-radius:14px;padding:20px;margin-bottom:18px;">
+            <div style="color:#fff;font-size:1.1rem;font-weight:800;margin-bottom:4px;">👑 Owner Dashboard — จัดการทุกสาขา</div>
+            <div style="color:rgba(255,255,255,.8);font-size:.85rem;">แก้ไขและลบบิลของทุกสาขาได้จากที่นี่ ข้อมูลซิงก์กลับ Google Sheet ทันที</div>
+          </div>
+          <!-- Filter bar -->
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
+            <select id="owner-filter-branch" onchange="ownerRenderInvoices()" style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);font-size:.88rem;">
+              <option value="">ทุกสาขา</option>
+              <option value="0">Jimmy Hair Studio</option>
+              <option value="1">Glam Studio Hair Salon</option>
+              <option value="2">Ladda</option>
+            </select>
+            <input type="date" id="owner-filter-date" onchange="ownerRenderInvoices()" style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);font-size:.88rem;">
+            <button class="btn btn-outline btn-sm" onclick="document.getElementById('owner-filter-date').value='';ownerRenderInvoices()">✕ ล้างวันที่</button>
+          </div>
+          <!-- Summary cards -->
+          <div id="owner-summary-grid" class="grid-3" style="margin-bottom:18px;"></div>
+          <!-- Invoice table -->
+          <div class="card">
+            <div class="card-title">🧾 บิลทุกสาขา (แก้ไข/ลบได้)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>เวลา</th><th>สาขา</th><th>ลูกค้า</th><th>ช่าง</th><th>บริการ</th><th>ยอด</th><th>ชำระ</th><th>จัดการ</th></tr></thead>
+                <tbody id="owner-inv-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <!-- Customer table -->
+          <div class="card" style="margin-top:18px;">
+            <div class="card-title">👤 ลูกค้าทุกสาขา (แก้ไขได้)</div>
+            <div style="display:flex;gap:10px;margin-bottom:12px;">
+              <input id="owner-cust-search" placeholder="ค้นหาชื่อ / เบอร์..." oninput="ownerRenderCustomers()" style="flex:1;padding:8px 12px;border-radius:9px;border:1.5px solid var(--border);font-size:.88rem;">
+              <select id="owner-cust-branch" onchange="ownerRenderCustomers()" style="padding:8px 12px;border-radius:9px;border:1.5px solid var(--border);background:var(--card);font-size:.88rem;">
+                <option value="">ทุกสาขา</option>
+                <option value="0">Jimmy</option>
+                <option value="1">Glam</option>
+                <option value="2">Ladda</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>ชื่อ</th><th>เบอร์</th><th>สาขา</th><th>แต้ม</th><th>ยอดสะสม</th><th>เข้าร้าน</th><th>จัดการ</th></tr></thead>
+                <tbody id="owner-cust-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="sheet-live-dashboard" style="display:none;">
+          <div class="card-title" style="margin-top:4px;">📊 ยอดขายวันนี้ — ทุกสาขา (Realtime)</div>
+          <div id="sheet-live-grid" class="grid-3" style="margin-bottom:14px;"></div>
+          <div class="card-title">🧾 บิลล่าสุด (ทุกสาขา)</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>เวลา</th><th>สาขา</th><th>ลูกค้า</th><th>ช่าง</th><th>บริการ</th><th>ยอด</th><th>ชำระ</th></tr></thead>
+              <tbody id="sheet-live-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== EDIT INVOICE MODAL (OWNER) ===== -->
+      <div id="modal-owner-edit-inv" class="modal-overlay">
+        <div class="modal" style="width:min(560px,97vw);">
+          <div class="modal-title">✏️ แก้ไขบิล</div>
+          <button class="modal-close" onclick="closeModal('modal-owner-edit-inv')">✕</button>
+          <div class="grid-2">
+            <div class="form-group"><label>ชื่อลูกค้า</label><input id="oedit-custName"></div>
+            <div class="form-group"><label>ช่างที่ให้บริการ</label><input id="oedit-staffName"></div>
+            <div class="form-group"><label>ยอดรวม (บาท)</label><input id="oedit-grand" type="number"></div>
+            <div class="form-group"><label>ชำระโดย</label>
+              <select id="oedit-payment">
+                <option>เงินสด</option><option>โอนเงิน</option><option>บัตรเครดิต</option><option>QR Code</option>
+              </select>
+            </div>
+            <div class="form-group"><label>ส่วนลด (บาท)</label><input id="oedit-discount" type="number"></div>
+          </div>
+          <div class="form-group"><label>รายการบริการ (คั่นด้วย ,)</label><input id="oedit-items" placeholder="ตัดผม, ทำสี, ..."></div>
+          <input type="hidden" id="oedit-inv-id">
+          <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeModal('modal-owner-edit-inv')">ยกเลิก</button>
+            <button class="btn btn-primary" onclick="ownerSaveEditInvoice()">💾 บันทึก + Sync Sheet</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== EDIT CUSTOMER MODAL (OWNER) ===== -->
+      <div id="modal-owner-edit-cust" class="modal-overlay">
+        <div class="modal" style="width:min(560px,97vw);">
+          <div class="modal-title">✏️ แก้ไขข้อมูลลูกค้า</div>
+          <button class="modal-close" onclick="closeModal('modal-owner-edit-cust')">✕</button>
+          <div class="grid-2">
+            <div class="form-group"><label>ชื่อ</label><input id="ocedit-name"></div>
+            <div class="form-group"><label>เบอร์โทร</label><input id="ocedit-phone"></div>
+            <div class="form-group"><label>อีเมล</label><input id="ocedit-email"></div>
+            <div class="form-group"><label>วันเกิด</label><input id="ocedit-dob" type="date"></div>
+            <div class="form-group"><label>แต้มสะสม</label><input id="ocedit-points" type="number"></div>
+            <div class="form-group"><label>สาขา</label>
+              <select id="ocedit-branchIdx">
+                <option value="0">Jimmy Hair Studio</option>
+                <option value="1">Glam Studio Hair Salon</option>
+                <option value="2">Ladda</option>
+              </select>
+            </div>
+          </div>
+          <input type="hidden" id="ocedit-id">
+          <div class="modal-actions">
+            <button class="btn btn-outline" onclick="closeModal('modal-owner-edit-cust')">ยกเลิก</button>
+            <button class="btn btn-primary" onclick="ownerSaveEditCustomer()">💾 บันทึก + Sync Sheet</button>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <div class="card-title">🔌 ตั้งค่า Supabase</div>
           <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:14px;">ใส่ Project URL และ Publishable/Anon Key จาก Supabase แล้วกดบันทึก ข้อมูลลูกค้าและคูปองจะ sync ออนไลน์</p>
-          <div class="form-group"><label>Supabase Project URL</label><input id="sb-url" placeholder="https://xxxx.supabase.co"/></div>
-          <div class="form-group"><label>Supabase Publishable Key / anon key</label><input id="sb-key" placeholder="sb_publishable_xxx หรือ anon key"/></div>
+          <div class="form-group"><label>Supabase Project URL</label><input id="sb-url" placeholder="https://xxxx.supabase.co"></div>
+          <div class="form-group"><label>Supabase Publishable Key / anon key</label><input id="sb-key" placeholder="sb_publishable_xxx หรือ anon key"></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="saveSupabaseConfig()">✅ บันทึกและเชื่อมต่อ</button>
             <button class="btn btn-outline" onclick="loadCloudData()">⬇️ ดึงข้อมูลจาก Cloud</button>
             <button class="btn btn-success" onclick="pushAllCloudData()">⬆️ ส่งข้อมูลขึ้น Cloud</button>
           </div>
-          <div id="cloud-status" style="margin-top:12px;font-size:.88rem;color:var(--text-muted);"></div>
+          <div id="cloud-status" style="margin-top:12px;font-size:.88rem;color:var(--text-muted);">สถานะ: พร้อมเชื่อมต่อ Cloud</div>
           <hr style="border:none;border-top:1.5px solid var(--border);margin:16px 0;">
-          <div class="card-title" style="margin-bottom:10px;">📄 Google Sheet</div>
-          <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">ใช้สำหรับดึงรายชื่อลูกค้าที่ลงทะเบียนจากฟอร์มเข้าหน้า ข้อมูลลูกค้า</p>
+          <div class="card-title" style="margin-bottom:10px;">📄 Google Sheet — ลูกค้า</div>
+          <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">ดึงรายชื่อลูกค้าที่ลงทะเบียนจาก Google Form/Sheet เข้าหน้า CRM</p>
           <button class="btn btn-success" onclick="importGoogleSheetCustomers()">⬇️ ดึงลูกค้าจาก Google Sheet</button>
-          <div id="gs-status" style="margin-top:12px;font-size:.88rem;color:var(--text-muted);"></div>
+          <div id="gs-status" style="margin-top:12px;font-size:.88rem;color:var(--text-muted);">✅ ดึงจาก Google Sheet แล้ว: เพิ่มใหม่ 0 คน / อัปเดต 18 คน</div>
         </div>
         <div class="card">
           <div class="card-title">🧾 SQL ที่ต้องสร้างใน Supabase</div>
           <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:12px;">เปิด Supabase → SQL Editor → วางไฟล์ SQL ที่แนบไปกับไฟล์นี้ แล้วกด Run</p>
           <button class="btn btn-outline" onclick="downloadSupabaseSQL()">⬇️ ดาวน์โหลด SQL</button>
           <button class="btn btn-outline" onclick="copySupabaseSQL()">📋 Copy SQL</button>
+          <hr style="border:none;border-top:1.5px solid var(--border);margin:16px 0;">
+          <div class="card-title" style="margin-bottom:10px;">📋 Apps Script ที่ต้องอัปเดต</div>
+          <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:8px;">เพิ่ม action <code>addInvoice</code> และ <code>listInvoices</code> ใน Google Apps Script ของคุณ</p>
+          <button class="btn btn-outline btn-sm" onclick="copyInvoiceAppsScript()">📋 Copy โค้ด Apps Script</button>
         </div>
       </div>
       <div class="card">
@@ -927,11 +1881,11 @@
           1) ลูกค้าเปิดลิงก์หรือสแกน QR จากมือถือ<br>
           2) กรอกชื่อและเบอร์โทร<br>
           3) ระบบบันทึกเข้า Supabase ทันที<br>
-          4) โปรแกรมร้านดึงข้อมูลเข้า CRM อัตโนมัติเมื่อเปิดอยู่ หรือกด “ดึงข้อมูลจาก Cloud”
+          4) โปรแกรมร้านดึงข้อมูลเข้า CRM อัตโนมัติเมื่อเปิดอยู่ หรือกด "ดึงข้อมูลจาก Cloud"<br>
+          5) <strong>บิลขาย</strong>: ส่งขึ้น Google Sheet ทันทีหลัง checkout → เครื่องแม่เห็นยอดทุก 15 วินาที
         </div>
       </div>
     </div>
-
     <!-- ===== TOOLS ===== -->
     <div id="page-tools" class="page">
       <div class="section-header"><h3>⚙️ เครื่องมือ / Backup / Export</h3></div>
@@ -940,8 +1894,8 @@
           <div class="card-title">💾 สำรองและกู้คืนข้อมูล</div>
           <p style="font-size:.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:14px;">สำรองข้อมูลทั้งหมดจาก localStorage เป็นไฟล์ JSON และนำกลับมาใช้งานภายหลังได้</p>
           <button class="btn btn-primary" onclick="backupData()">⬇️ Backup ข้อมูลทั้งหมด</button>
-          <input type="file" id="restore-file" accept="application/json" style="display:none" onchange="restoreData(event)"/>
-          <button class="btn btn-outline" onclick="document.getElementById('restore-file').click()">⬆️ Restore จากไฟล์ JSON</button>
+          <input type="file" id="restore-file" accept="application/json" style="display:none" onchange="restoreData(event)">
+          <button class="btn btn-outline" onclick="document.getElementById(&#39;restore-file&#39;).click()">⬆️ Restore จากไฟล์ JSON</button>
         </div>
         <div class="card">
           <div class="card-title">📤 Export CSV</div>
@@ -953,59 +1907,117 @@
       </div>
       <div class="card">
         <div class="card-title">ℹ️ ข้อมูลระบบ</div>
-        <div id="tools-summary" style="font-size:.9rem;line-height:1.9;color:var(--text-muted);"></div>
+        <div id="tools-summary" style="font-size:.9rem;line-height:1.9;color:var(--text-muted);">
+    👤 ลูกค้า: <strong>43</strong> คน<br>
+    🧾 บิลขาย: <strong>22</strong> บิล<br>
+    ⭐ รายการแต้ม: <strong>30</strong> รายการ<br>
+    📅 นัดหมาย: <strong>0</strong> รายการ<br>
+    📦 สินค้าในสต๊อก: <strong>4</strong> รายการ<br>
+    🎟️ คูปอง: <strong>39</strong> รายการ
+  </div>
       </div>
     </div>
 
     <!-- ===== REPORT ===== -->
-    <div id="page-report" class="page">
+    <div id="page-report" class="page active">
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('report','daily')">📅 รายวัน</button>
-        <button class="tab-btn" onclick="switchTab('report','monthly')">📆 รายเดือน</button>
-        <button class="tab-btn" onclick="switchTab('report','services')">✂️ ยอดต่อบริการ</button>
-        <button class="tab-btn" onclick="switchTab('report','crossbranch')">🤝 ช่างช่วยสาขา</button>
+        <button class="tab-btn active" onclick="switchTab(&#39;report&#39;,&#39;daily&#39;)">📅 รายวัน</button>
+        <button class="tab-btn" onclick="switchTab(&#39;report&#39;,&#39;monthly&#39;)">📆 รายเดือน</button>
+        <button class="tab-btn" onclick="switchTab(&#39;report&#39;,&#39;services&#39;)">✂️ ยอดต่อบริการ</button>
+        <button class="tab-btn" onclick="switchTab(&#39;report&#39;,&#39;crossbranch&#39;)">🤝 ช่างช่วยสาขา</button>
       </div>
 
       <div class="tab-content active" id="report-tab-daily">
         <div class="card">
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
-            <input type="date" id="report-date" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;"/>
+            <input type="date" id="report-date" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;">
             <button class="btn btn-primary" onclick="renderReportDaily()">🔍 ดูรายงาน</button>
           </div>
-          <div id="report-daily-result"></div>
+          <div id="report-daily-result"><div class="empty-state"><div class="empty-icon">📅</div>ไม่มีข้อมูลวันนี้</div></div>
         </div>
       </div>
 
       <div class="tab-content" id="report-tab-monthly">
         <div class="card">
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
-            <input type="month" id="report-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;"/>
+            <input type="month" id="report-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;">
             <button class="btn btn-primary" onclick="renderReportMonthly()">🔍 ดูรายงาน</button>
           </div>
-          <div id="report-monthly-result"></div>
+          <div id="report-monthly-result">
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-label">ยอดรวมเดือน</div><div class="stat-value">฿3,800</div></div>
+      <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-label">จำนวนบิล</div><div class="stat-value">3</div></div>
+      <div class="stat-card"><div class="stat-icon">📅</div><div class="stat-label">วันที่มียอด</div><div class="stat-value">1 วัน</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 สรุปรายวัน</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>วันที่</th><th>จำนวนบิล</th><th>ยอดรวม</th><th>เกณฑ์ผู้ช่วย (฿3,000)</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td>20 พ.ค. 2569</td>
+                <td>3</td>
+                <td><strong>฿3,800</strong></td>
+                <td><span class="badge badge-green">✅ ผ่าน</span></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
         </div>
       </div>
 
       <div class="tab-content" id="report-tab-services">
         <div class="card">
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
-            <input type="month" id="report-svc-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;"/>
+            <input type="month" id="report-svc-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;">
             <button class="btn btn-primary" onclick="renderReportServices()">🔍 ดูรายงาน</button>
           </div>
-          <div id="report-svc-result"></div>
+          <div id="report-svc-result">
+    <div class="card">
+      <div class="card-title">✂️ ยอดแยกตามบริการ</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>อันดับ</th><th>บริการ</th><th>จำนวนครั้ง</th><th>ยอดรวม</th></tr></thead>
+          <tbody>
+            
+              <tr>
+                <td>🥇</td>
+                <td><strong>Highlight</strong></td>
+                <td>1</td>
+                <td><strong style="color:var(--primary-dark);">฿1,500</strong></td>
+              </tr>
+              <tr>
+                <td>🥈</td>
+                <td><strong>ยืดผม (ยาว)</strong></td>
+                <td>1</td>
+                <td><strong style="color:var(--primary-dark);">฿1,500</strong></td>
+              </tr>
+              <tr>
+                <td>🥉</td>
+                <td><strong>ทำสีผมแฟชั่น (สั้น)</strong></td>
+                <td>1</td>
+                <td><strong style="color:var(--primary-dark);">฿800</strong></td>
+              </tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
         </div>
       </div>
 
       <div class="tab-content" id="report-tab-crossbranch">
         <div class="card">
           <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
-            <input type="month" id="report-cross-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;"/>
+            <input type="month" id="report-cross-month" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.9rem;">
             <button class="btn btn-primary" onclick="renderCrossBranchReport()">🔍 ดูรายงานช่างช่วยสาขา</button>
           </div>
           <div style="font-size:.88rem;color:var(--text-muted);line-height:1.7;margin-bottom:14px;">
             รายงานนี้จะแสดงบิลที่ “สาขาที่ขาย” ไม่ตรงกับ “สาขาประจำของช่าง” เช่น ช่างจาก Ladda มาช่วยทำงานที่ Jimmy
           </div>
-          <div id="report-cross-result"></div>
+          <div id="report-cross-result"><div class="empty-state"><div class="empty-icon">🤝</div>ยังไม่มีงานช่างช่วยสาขาในเดือนนี้</div></div>
         </div>
       </div>
     </div>
@@ -1018,12 +2030,12 @@
 <!-- Add Customer (CRM) -->
 <div class="modal-overlay" id="modal-add-customer">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-add-customer')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-add-customer&#39;)">✕</button>
     <div class="modal-title">👤 เพิ่มลูกค้าใหม่</div>
-    <div class="form-group"><label>ชื่อ-นามสกุล *</label><input type="text" id="cust-name"/></div>
-    <div class="form-group"><label>เบอร์โทร *</label><input type="tel" id="cust-phone"/></div>
-    <div class="form-group"><label>อีเมล</label><input type="email" id="cust-email"/></div>
-    <div class="form-group"><label>วันเกิด</label><input type="date" id="cust-dob"/></div>
+    <div class="form-group"><label>ชื่อ-นามสกุล *</label><input type="text" id="cust-name"></div>
+    <div class="form-group"><label>เบอร์โทร *</label><input type="tel" id="cust-phone"></div>
+    <div class="form-group"><label>อีเมล</label><input type="email" id="cust-email"></div>
+    <div class="form-group"><label>วันเกิด</label><input type="date" id="cust-dob"></div>
     <div class="form-group"><label>เพศ</label>
       <select id="cust-gender">
         <option value="หญิง">หญิง</option>
@@ -1033,7 +2045,7 @@
     </div>
     <div class="form-group"><label>โน้ต / ข้อมูลพิเศษ (เช่น แพ้สีผม)</label><textarea id="cust-note" rows="2"></textarea></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-add-customer')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-add-customer&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="addCustomer()">✅ บันทึก</button>
     </div>
   </div>
@@ -1042,11 +2054,11 @@
 <!-- Add Customer (POS) -->
 <div class="modal-overlay" id="modal-add-cust-pos">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-add-cust-pos')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-add-cust-pos&#39;)">✕</button>
     <div class="modal-title">👤 เพิ่มลูกค้าใหม่ (POS)</div>
-    <div class="form-group"><label>ชื่อ-นามสกุล *</label><input type="text" id="pos-cust-name"/></div>
-    <div class="form-group"><label>เบอร์โทร *</label><input type="tel" id="pos-cust-phone"/></div>
-    <div class="form-group"><label>อีเมล</label><input type="email" id="pos-cust-email"/></div>
+    <div class="form-group"><label>ชื่อ-นามสกุล *</label><input type="text" id="pos-cust-name"></div>
+    <div class="form-group"><label>เบอร์โทร *</label><input type="tel" id="pos-cust-phone"></div>
+    <div class="form-group"><label>อีเมล</label><input type="email" id="pos-cust-email"></div>
     <div class="form-group"><label>เพศ</label>
       <select id="pos-cust-gender">
         <option value="หญิง">หญิง</option>
@@ -1054,7 +2066,7 @@
       </select>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-add-cust-pos')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-add-cust-pos&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="addCustomerFromPOS()">✅ บันทึก</button>
     </div>
   </div>
@@ -1063,7 +2075,7 @@
 <!-- Customer History Modal -->
 <div class="modal-overlay" id="modal-cust-history">
   <div class="modal" style="width:min(680px,96vw);">
-    <button class="modal-close" onclick="closeModal('modal-cust-history')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-cust-history&#39;)">✕</button>
     <div class="modal-title" id="modal-cust-history-title">ประวัติลูกค้า</div>
     <div id="modal-cust-history-body"></div>
   </div>
@@ -1072,15 +2084,15 @@
 <!-- Add Voucher -->
 <div class="modal-overlay" id="modal-add-voucher">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-add-voucher')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-add-voucher&#39;)">✕</button>
     <div class="modal-title">🎟️ สร้างคูปอง / โปรโมชัน</div>
-    <div class="form-group"><label>โค้ดคูปอง *</label><input type="text" id="vc-code" placeholder="เช่น HAIR50"/></div>
-    <div class="form-group"><label>ชื่อโปรโมชัน *</label><input type="text" id="vc-name" placeholder="เช่น ลด 50 บาท สำหรับลูกค้าใหม่"/></div>
-    <div class="form-group"><label>ส่วนลด (฿) *</label><input type="number" id="vc-value" min="1" value="50"/></div>
-    <div class="form-group"><label>ยอดขั้นต่ำ (฿)</label><input type="number" id="vc-min" min="0" value="0"/></div>
-    <div class="form-group"><label>วันหมดอายุ</label><input type="date" id="vc-expiry"/></div>
+    <div class="form-group"><label>โค้ดคูปอง *</label><input type="text" id="vc-code" placeholder="เช่น HAIR50"></div>
+    <div class="form-group"><label>ชื่อโปรโมชัน *</label><input type="text" id="vc-name" placeholder="เช่น ลด 50 บาท สำหรับลูกค้าใหม่"></div>
+    <div class="form-group"><label>ส่วนลด (฿) *</label><input type="number" id="vc-value" min="1" value="50"></div>
+    <div class="form-group"><label>ยอดขั้นต่ำ (฿)</label><input type="number" id="vc-min" min="0" value="0"></div>
+    <div class="form-group"><label>วันหมดอายุ</label><input type="date" id="vc-expiry"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-add-voucher')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-add-voucher&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="addVoucher()">✅ สร้างคูปอง</button>
     </div>
   </div>
@@ -1089,26 +2101,26 @@
 <!-- Add Referral -->
 <div class="modal-overlay" id="modal-add-referral">
   <div class="modal" style="max-width:480px;">
-    <button class="modal-close" onclick="closeModal('modal-add-referral')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-add-referral&#39;)">✕</button>
     <div class="modal-title">🤝 บันทึกการแนะนำเพื่อน</div>
     <div class="form-group">
       <label>ลูกค้าเก่า (ผู้แนะนำ) *</label>
-      <input id="ref-old-search" type="text" placeholder="พิมพ์ชื่อหรือเบอร์โทร..." oninput="searchRefOld(this.value)" autocomplete="off" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.95rem;"/>
+      <input id="ref-old-search" type="text" placeholder="พิมพ์ชื่อหรือเบอร์โทร..." oninput="searchRefOld(this.value)" autocomplete="off" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.95rem;">
       <div id="ref-old-results" style="display:none;background:#fff;border:1.5px solid var(--border);border-radius:9px;margin-top:4px;max-height:160px;overflow-y:auto;position:relative;"></div>
       <div id="ref-old-selected" style="display:none;margin-top:6px;background:var(--primary-light);border-radius:8px;padding:8px 12px;font-size:.88rem;font-weight:700;color:var(--primary-dark);"></div>
-      <input type="hidden" id="ref-old-id"/>
+      <input type="hidden" id="ref-old-id">
     </div>
     <div class="form-group">
       <label>ลูกค้าใหม่ (ผู้ถูกแนะนำ) *</label>
-      <input id="ref-new-search" type="text" placeholder="พิมพ์ชื่อหรือเบอร์โทร..." oninput="searchRefNew(this.value)" autocomplete="off" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.95rem;"/>
+      <input id="ref-new-search" type="text" placeholder="พิมพ์ชื่อหรือเบอร์โทร..." oninput="searchRefNew(this.value)" autocomplete="off" style="width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.95rem;">
       <div id="ref-new-results" style="display:none;background:#fff;border:1.5px solid var(--border);border-radius:9px;margin-top:4px;max-height:160px;overflow-y:auto;position:relative;"></div>
       <div id="ref-new-selected" style="display:none;margin-top:6px;background:var(--primary-light);border-radius:8px;padding:8px 12px;font-size:.88rem;font-weight:700;color:var(--primary-dark);"></div>
-      <input type="hidden" id="ref-new-id"/>
+      <input type="hidden" id="ref-new-id">
     </div>
     <div id="ref-new-register-form" style="display:none;background:#faf5ff;border:1.5px dashed var(--border);border-radius:10px;padding:12px;margin-top:6px;">
       <div style="font-size:.82rem;font-weight:700;color:var(--primary-dark);margin-bottom:8px;">📝 ลงทะเบียนลูกค้าใหม่</div>
-      <div class="form-group" style="margin-bottom:8px;"><label>ชื่อ-นามสกุล *</label><input id="ref-new-name" type="text" placeholder="ชื่อลูกค้าใหม่" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.9rem;"/></div>
-      <div class="form-group" style="margin-bottom:0;"><label>เบอร์โทร *</label><input id="ref-new-phone" type="tel" placeholder="08x-xxx-xxxx" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.9rem;"/></div>
+      <div class="form-group" style="margin-bottom:8px;"><label>ชื่อ-นามสกุล *</label><input id="ref-new-name" type="text" placeholder="ชื่อลูกค้าใหม่" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.9rem;"></div>
+      <div class="form-group" style="margin-bottom:0;"><label>เบอร์โทร *</label><input id="ref-new-phone" type="tel" placeholder="08x-xxx-xxxx" style="width:100%;padding:8px 12px;border:1.5px solid var(--border);border-radius:9px;font-size:.9rem;"></div>
     </div>
     <div id="ref-new-register-btn-wrap" style="display:none;margin-top:6px;">
       <button class="btn btn-outline" style="font-size:.82rem;padding:6px 14px;" onclick="showRefNewRegisterForm()">+ ลงทะเบียนลูกค้าใหม่ในนี้เลย</button>
@@ -1118,7 +2130,7 @@
       ✅ ลูกค้าใหม่จะได้รับ <strong>50 แต้ม</strong> + <strong>ส่วนลด ฿50</strong>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-add-referral')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-add-referral&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="addReferral()">✅ บันทึก</button>
     </div>
   </div>
@@ -1126,7 +2138,7 @@
 <!-- Loyalty History Modal -->
 <div class="modal-overlay" id="modal-pts-history">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-pts-history')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-pts-history&#39;)">✕</button>
     <div class="modal-title" id="modal-pts-title">ประวัติแต้ม</div>
     <div id="modal-pts-body"></div>
   </div>
@@ -1135,7 +2147,7 @@
 <!-- Manage Staff -->
 <div class="modal-overlay" id="modal-manage-staff">
   <div class="modal" style="width:min(760px,96vw);">
-    <button class="modal-close" onclick="closeModal('modal-manage-staff')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-manage-staff&#39;)">✕</button>
     <div class="modal-title">💼 จัดการช่าง / พนักงาน</div>
     <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;align-items:center;">
       <div style="font-size:.85rem;color:var(--text-muted);">เพิ่ม แก้ไข หรือลบช่างของสาขาปัจจุบัน</div>
@@ -1153,19 +2165,19 @@
 <!-- Staff Form -->
 <div class="modal-overlay" id="modal-staff-form">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-staff-form')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-staff-form&#39;)">✕</button>
     <div class="modal-title" id="staff-form-title">💼 เพิ่มช่าง</div>
-    <input type="hidden" id="staff-edit-id"/>
-    <div class="form-group"><label>ชื่อช่าง *</label><input type="text" id="staff-name" placeholder="เช่น ช่างนุ้ย"/></div>
+    <input type="hidden" id="staff-edit-id">
+    <div class="form-group"><label>ชื่อช่าง *</label><input type="text" id="staff-name" placeholder="เช่น ช่างนุ้ย"></div>
     <div class="form-group"><label>ตำแหน่ง</label>
       <select id="staff-role">
         <option value="senior">ช่างใหญ่ / Senior Stylist</option>
         <option value="junior">ผู้ช่วยช่าง / Junior Stylist</option>
       </select>
     </div>
-    <div class="form-group"><label>เงินเดือน (฿)</label><input type="number" id="staff-salary" min="0" value="12000"/></div>
+    <div class="form-group"><label>เงินเดือน (฿)</label><input type="number" id="staff-salary" min="0" value="12000"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-staff-form')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-staff-form&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="saveStaffForm()">✅ บันทึกช่าง</button>
     </div>
   </div>
@@ -1174,7 +2186,7 @@
 <!-- Manage Services -->
 <div class="modal-overlay" id="modal-manage-services">
   <div class="modal" style="width:min(900px,96vw);">
-    <button class="modal-close" onclick="closeModal('modal-manage-services')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-manage-services&#39;)">✕</button>
     <div class="modal-title">✂️ จัดการบริการ / สินค้า และราคา</div>
     <div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;align-items:center;">
       <div style="font-size:.85rem;color:var(--text-muted);">เพิ่มบริการใหม่ แก้ไขชื่อ หมวดหมู่ และราคา</div>
@@ -1192,15 +2204,15 @@
 <!-- Service Form -->
 <div class="modal-overlay" id="modal-service-form">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-service-form')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-service-form&#39;)">✕</button>
     <div class="modal-title" id="service-form-title">✂️ เพิ่มบริการ / สินค้า</div>
-    <input type="hidden" id="service-edit-id"/>
-    <div class="form-group"><label>ชื่อบริการ/สินค้า *</label><input type="text" id="service-name" placeholder="เช่น อบไอน้ำ"/></div>
-    <div class="form-group"><label>หมวดหมู่ *</label><input type="text" id="service-cat" list="service-cat-list" placeholder="เช่น บำรุงผม / ทำสีผม / สินค้า"/></div>
+    <input type="hidden" id="service-edit-id">
+    <div class="form-group"><label>ชื่อบริการ/สินค้า *</label><input type="text" id="service-name" placeholder="เช่น อบไอน้ำ"></div>
+    <div class="form-group"><label>หมวดหมู่ *</label><input type="text" id="service-cat" list="service-cat-list" placeholder="เช่น บำรุงผม / ทำสีผม / สินค้า"></div>
     <datalist id="service-cat-list"></datalist>
-    <div class="form-group"><label>ราคา (฿) *</label><input type="number" id="service-price" min="0" value="0"/></div>
+    <div class="form-group"><label>ราคา (฿) *</label><input type="number" id="service-price" min="0" value="0"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-service-form')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-service-form&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="saveServiceForm()">✅ บันทึกบริการ</button>
     </div>
   </div>
@@ -1210,15 +2222,15 @@
 <!-- Add Appointment -->
 <div class="modal-overlay" id="modal-add-appointment">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-add-appointment')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-add-appointment&#39;)">✕</button>
     <div class="modal-title">📅 เพิ่มนัดหมาย</div>
     <div class="form-group"><label>ลูกค้า *</label><select id="appt-cust"><option value="">-- เลือกลูกค้า --</option></select></div>
-    <div class="form-group"><label>วันเวลา *</label><input type="datetime-local" id="appt-datetime"/></div>
+    <div class="form-group"><label>วันเวลา *</label><input type="datetime-local" id="appt-datetime"></div>
     <div class="form-group"><label>บริการ *</label><select id="appt-service"></select></div>
     <div class="form-group"><label>ช่าง *</label><select id="appt-staff"></select></div>
     <div class="form-group"><label>โน้ต</label><textarea id="appt-note" rows="2" placeholder="เช่น ลูกค้าขอสีผมโทน ash brown"></textarea></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-add-appointment')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-add-appointment&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="addAppointment()">✅ บันทึกนัดหมาย</button>
     </div>
   </div>
@@ -1227,26 +2239,26 @@
 <!-- Add Stock -->
 <div class="modal-overlay" id="modal-add-stock">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-add-stock')">✕</button>
+    <button class="modal-close" onclick="closeModal(&#39;modal-add-stock&#39;)">✕</button>
     <div class="modal-title">📦 เพิ่มสินค้าในสต๊อก</div>
-    <div class="form-group"><label>ชื่อสินค้า *</label><input type="text" id="stock-name" placeholder="เช่น สีผม เบอร์ 7.1"/></div>
-    <div class="form-group"><label>หมวดหมู่</label><input type="text" id="stock-cat" placeholder="เช่น สีผม / แชมพู / ทรีตเมนต์"/></div>
+    <div class="form-group"><label>ชื่อสินค้า *</label><input type="text" id="stock-name" placeholder="เช่น สีผม เบอร์ 7.1"></div>
+    <div class="form-group"><label>หมวดหมู่</label><input type="text" id="stock-cat" placeholder="เช่น สีผม / แชมพู / ทรีตเมนต์"></div>
     <div class="grid-2">
-      <div class="form-group"><label>จำนวนคงเหลือ *</label><input type="number" id="stock-qty" min="0" value="1"/></div>
-      <div class="form-group"><label>จุดเตือนใกล้หมด</label><input type="number" id="stock-min" min="0" value="3"/></div>
+      <div class="form-group"><label>จำนวนคงเหลือ *</label><input type="number" id="stock-qty" min="0" value="1"></div>
+      <div class="form-group"><label>จุดเตือนใกล้หมด</label><input type="number" id="stock-min" min="0" value="3"></div>
     </div>
-    <div class="form-group"><label>ต้นทุนต่อหน่วย (฿)</label><input type="number" id="stock-cost" min="0" value="0"/></div>
+    <div class="form-group"><label>ต้นทุนต่อหน่วย (฿)</label><input type="number" id="stock-cost" min="0" value="0"></div>
     <div class="modal-actions">
-      <button class="btn btn-outline" onclick="closeModal('modal-add-stock')">ยกเลิก</button>
+      <button class="btn btn-outline" onclick="closeModal(&#39;modal-add-stock&#39;)">ยกเลิก</button>
       <button class="btn btn-primary" onclick="addStockItem()">✅ บันทึกสินค้า</button>
     </div>
   </div>
 </div>
 
 <!-- Toast -->
-<div id="toast"></div>
+<div id="toast" style="display: none;">✅ ดึงจาก Google Sheet แล้ว: เพิ่มใหม่ 0 คน / อัปเดต 18 คน</div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./Ladda POS_files/supabase-js@2"></script>
 <script>
 // ===================== DATA STORE =====================
 const BRANCHES = ['Jimmy Hair Studio','Glam Studio Hair Salon','Ladda'];
@@ -1517,15 +2529,21 @@ async function loadCloudData(silent=false) {
   vouchers = Array.from(vById.values());
   save();
   renderCRM(); renderVouchers(); renderRegistrationCustomers(); renderDashboard();
-  if(!silent) showToast('✅ ดึงข้อมูลจาก Cloud แล้ว');
+  // อัปเดตตัวนับลูกค้าใน POS ทุกครั้งที่ sync
+  const countEl = document.getElementById('pos-cust-count');
+  if(countEl) countEl.textContent = '👥 ลูกค้าในระบบ ' + customers.length + ' คน' + (silent ? ' · ซิงค์อัตโนมัติ ☁️' : '');
+  if(!silent) showToast('✅ ดึงข้อมูลจาก Cloud แล้ว ' + customers.length + ' คน');
   updateCloudStatus('✅ Cloud มีลูกค้า ' + (cRows||[]).length + ' รายการ');
 }
 function setupCloudRealtime() {
-  if(!sbClient || cloudChannel) return;
-  cloudChannel = sbClient.channel('salon-cloud-sync')
+  // ยกเลิก channel เก่าก่อนเสมอ
+  if(cloudChannel) { try { cloudChannel.unsubscribe(); } catch(e){} cloudChannel = null; }
+  if(!sbClient) return;
+
+  cloudChannel = sbClient.channel('salon-cloud-sync-' + Date.now())
     .on('postgres_changes', { event:'*', schema:'public', table:'salon_customers' }, () => loadCloudData(true))
     .on('postgres_changes', { event:'*', schema:'public', table:'salon_vouchers' }, () => loadCloudData(true))
-    .subscribe();
+    .subscribe((status) => { if(status==='SUBSCRIBED') console.log('✅ Realtime OK'); });
 }
 function downloadSupabaseSQL() { downloadFile('supabase_salon_schema.sql', SUPABASE_SQL, 'text/sql'); }
 function copySupabaseSQL() { navigator.clipboard?.writeText(SUPABASE_SQL); showToast('✅ Copy SQL แล้ว'); }
@@ -1613,8 +2631,10 @@ function mergeSheetCustomer(row) {
     type: 'welcome50',
     used: false
   };
+  const welcomeTx = { id:uid(), custId:id, type:'earn', pts:50, desc:'🎁 ส่วนลดต้อนรับลูกค้าใหม่', date:cust.createdAt, branchIdx:cust.branchIdx };
   customers.push(cust);
   vouchers.push(voucher);
+  loyaltyTx.push(welcomeTx);
   return 'added';
 }
 function fetchGoogleSheetJSONP() {
@@ -1644,9 +2664,287 @@ function fetchGoogleSheetJSONP() {
   });
 }
 
-async function importGoogleSheetCustomers() {
+async function pushCustomerToGoogleSheet(cust) {
+  if(!GOOGLE_SCRIPT_URL) return;
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'add',
+        name: cust.name,
+        phone: cust.phone,
+        email: cust.email || '',
+        dob: cust.dob || '',
+        gender: cust.gender || '',
+        branch: BRANCHES[cust.branchIdx] || '',
+        note: cust.note || '',
+        createdAt: cust.createdAt || nowISO()
+      })
+    });
+  } catch(e) {
+    console.warn('Google Sheet push error:', e.message);
+  }
+}
+
+// ===================== INVOICE GOOGLE SHEET SYNC =====================
+async function pushInvoiceToGoogleSheet(inv) {
+  if(!GOOGLE_SCRIPT_URL) return;
+  try {
+    const itemsText = (inv.items || []).map(it => it.name + ' x' + it.qty).join(' | ');
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'addInvoice',
+        id: inv.id,
+        date: inv.date,
+        branchIdx: inv.branchIdx,
+        branchName: inv.branchName || BRANCHES[inv.branchIdx] || '',
+        custName: inv.custName || 'ลูกค้าทั่วไป',
+        staffName: inv.staffName || '',
+        staffRole: inv.staffRole || '',
+        items: itemsText,
+        subtotal: inv.subtotal || 0,
+        discount: inv.discount || 0,
+        ptsUsed: inv.ptsUsed || 0,
+        grand: inv.grand || 0,
+        payment: inv.payment || '',
+        isCrossBranch: inv.isCrossBranch ? '1' : '0',
+        staffHomeBranchName: inv.staffHomeBranchName || ''
+      })
+    });
+  } catch(e) {
+    console.warn('Invoice Sheet push error:', e.message);
+  }
+}
+
+// ดึงบิลจาก Google Sheet (JSONP)
+function fetchInvoicesFromSheetJSONP() {
+  return new Promise((resolve, reject) => {
+    if(!GOOGLE_SCRIPT_URL) { reject(new Error('ไม่มี GOOGLE_SCRIPT_URL')); return; }
+    const cbName = 'invCallback_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    const script = document.createElement('script');
+    const sep = GOOGLE_SCRIPT_URL.includes('?') ? '&' : '?';
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('Google Sheet timeout'));
+    }, 15000);
+    function cleanup() {
+      clearTimeout(timeout);
+      try { delete window[cbName]; } catch(e) { window[cbName] = undefined; }
+      if(script && script.parentNode) script.parentNode.removeChild(script);
+    }
+    window[cbName] = (data) => { cleanup(); resolve(data); };
+    script.onerror = () => { cleanup(); reject(new Error('โหลด Sheet ไม่ได้')); };
+    script.src = GOOGLE_SCRIPT_URL + sep + 'action=listInvoices&callback=' + encodeURIComponent(cbName) + '&t=' + Date.now();
+    document.body.appendChild(script);
+  });
+}
+
+// merge บิลจาก Sheet เข้า invoices array ของเครื่องแม่
+function mergeSheetInvoice(row) {
+  // รองรับทั้ง object key ภาษาอังกฤษ และ array
+  let r;
+  if(Array.isArray(row)) {
+    r = {
+      id: row[0], date: row[1], branchIdx: Number(row[2]) || 0,
+      branchName: row[3], custName: row[4], staffName: row[5],
+      staffRole: row[6], items: row[7], subtotal: Number(row[8]) || 0,
+      discount: Number(row[9]) || 0, ptsUsed: Number(row[10]) || 0,
+      grand: Number(row[11]) || 0, payment: row[12],
+      isCrossBranch: row[13] === '1', staffHomeBranchName: row[14] || ''
+    };
+  } else {
+    r = {
+      id: row.id,
+      date: row.date || row.Date,
+      branchIdx: Number(row.branchIdx ?? row.branch_idx ?? 0),
+      branchName: row.branchName || row.branch_name || '',
+      custName: row.custName || row.cust_name || 'ลูกค้าทั่วไป',
+      staffName: row.staffName || row.staff_name || '',
+      staffRole: row.staffRole || row.staff_role || '',
+      items: row.items || '',
+      subtotal: Number(row.subtotal || 0),
+      discount: Number(row.discount || 0),
+      ptsUsed: Number(row.ptsUsed || row.pts_used || 0),
+      grand: Number(row.grand || 0),
+      payment: row.payment || '',
+      isCrossBranch: row.isCrossBranch === '1' || row.isCrossBranch === true,
+      staffHomeBranchName: row.staffHomeBranchName || row.staff_home_branch || ''
+    };
+  }
+  if(!r.id || !r.date) return false;
+  if(invoices.find(i => i.id === r.id)) return 'exists';
+  // แปลง items string กลับเป็น array
+  const itemsArr = r.items ? String(r.items).split(' | ').map(s => {
+    const m = s.match(/^(.+?) x(\d+)$/);
+    return m ? { name: m[1], qty: Number(m[2]), price: 0 } : { name: s, qty: 1, price: 0 };
+  }) : [];
+  invoices.push({
+    id: r.id, branchIdx: r.branchIdx, branchName: r.branchName,
+    custId: null, custName: r.custName,
+    staffId: null, staffName: r.staffName, staffRole: r.staffRole,
+    staffHomeBranchIdx: null, staffHomeBranchName: r.staffHomeBranchName,
+    workBranchIdx: r.branchIdx, workBranchName: r.branchName,
+    isCrossBranch: r.isCrossBranch,
+    items: itemsArr,
+    subtotal: r.subtotal, discount: r.discount, ptsUsed: r.ptsUsed,
+    grand: r.grand, payment: r.payment, date: r.date,
+    _fromSheet: true
+  });
+  return 'added';
+}
+
+let _lastInvoiceCount = 0;
+let _invoiceSyncTimer = null;
+
+async function syncInvoicesFromSheet(silent=true) {
+  if(!GOOGLE_SCRIPT_URL) return;
+  try {
+    const data = await fetchInvoicesFromSheetJSONP();
+    const rows = Array.isArray(data) ? data : (data.invoices || data.data || data.rows || []);
+    if(!Array.isArray(rows)) return;
+    let added = 0;
+    rows.forEach(row => {
+      const result = mergeSheetInvoice(row);
+      if(result === 'added') added++;
+    });
+    if(added > 0) {
+      save();
+      renderDashboard();
+      if(!silent) showToast('☁️ มีบิลใหม่จากสาขาอื่น +' + added + ' บิล');
+      else showToast('🧾 บิลใหม่จากสาขาอื่น +' + added + ' บิล');
+    }
+    // อัปเดต UI เสมอ
+    const statusEl = document.getElementById('cloud-inv-status');
+    if(statusEl) statusEl.textContent = '✅ sync ล่าสุด ' + new Date().toLocaleTimeString('th-TH') + ' — รวม ' + invoices.length + ' บิล' + (added > 0 ? ' (+' + added + ' ใหม่)' : '');
+    const labelEl = document.getElementById('inv-realtime-label');
+    if(labelEl) labelEl.textContent = 'กำลัง sync... อัปเดตล่าสุด ' + new Date().toLocaleTimeString('th-TH');
+    // refresh live table ถ้าเปิดอยู่
+    const dashboard = document.getElementById('sheet-live-dashboard');
+    if(dashboard && dashboard.style.display !== 'none') renderSheetInvoiceLive();
+  } catch(e) {
+    const labelEl = document.getElementById('inv-realtime-label');
+    if(labelEl) labelEl.textContent = '⚠️ sync ล้มเหลว: ' + e.message;
+    if(!silent) {
+      const el = document.getElementById('cloud-inv-status');
+      if(el) el.textContent = '❌ ดึงบิลไม่สำเร็จ: ' + e.message;
+    }
+  }
+}
+
+function startInvoiceRealtimeSync() {
+  if(!GOOGLE_SCRIPT_URL) return;
+  // ดึงครั้งแรก
+  setTimeout(() => syncInvoicesFromSheet(true), 4000);
+  // polling ทุก 15 วินาที
+  setInterval(() => syncInvoicesFromSheet(true), 15000);
+}
+
+function renderSheetInvoiceLive() {
+  const dashboard = document.getElementById('sheet-live-dashboard');
+  if(!dashboard) return;
+  dashboard.style.display = 'block';
+  const todayStr = today();
+  const todayInvAll = invoices.filter(i => (i.date || '').startsWith(todayStr));
+  // summary per branch
+  const grid = document.getElementById('sheet-live-grid');
+  if(grid) {
+    grid.innerHTML = BRANCHES.map((br, idx) => {
+      const brInv = todayInvAll.filter(i => i.branchIdx === idx);
+      const total = brInv.reduce((s,i) => s + Number(i.grand || 0), 0);
+      return `<div class="stat-card">
+        <div class="stat-icon">🏪</div>
+        <div class="stat-label">${br}</div>
+        <div class="stat-value" style="font-size:1.3rem;">${fmt(total)}</div>
+        <div class="stat-sub">${brInv.length} บิลวันนี้</div>
+      </div>`;
+    }).join('');
+  }
+  // recent invoices all branches
+  const tbody = document.getElementById('sheet-live-tbody');
+  if(tbody) {
+    const recent = [...invoices].sort((a,b) => new Date(b.date) - new Date(a.date)).slice(0,30);
+    if(!recent.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">ยังไม่มีบิล</div></td></tr>';
+    } else {
+      tbody.innerHTML = recent.map(inv => `<tr>
+        <td style="font-size:.82rem;">${fmtDateTime(inv.date)}</td>
+        <td><span class="badge badge-purple">${inv.branchName || BRANCHES[inv.branchIdx] || '-'}</span></td>
+        <td>${inv.custName || '-'}</td>
+        <td>${inv.staffName || '-'}</td>
+        <td style="font-size:.8rem;">${Array.isArray(inv.items) ? inv.items.map(it => it.name + (it.qty > 1 ? ' x'+it.qty : '')).join(', ') : (inv.items || '-')}</td>
+        <td><strong style="color:var(--primary-dark);">${fmt(inv.grand || 0)}</strong></td>
+        <td>${inv.payment || '-'}</td>
+      </tr>`).join('');
+    }
+  }
+}
+
+function copyInvoiceAppsScript() {
+  const code = `// ===== เพิ่มโค้ดนี้ใน Google Apps Script ของคุณ =====
+// (ต่อจาก doPost และ doGet เดิม)
+
+// ใน doPost — เพิ่ม case addInvoice:
+// case 'addInvoice':
+//   return addInvoiceRow(data);
+
+// ใน doGet — เพิ่ม case listInvoices:
+// case 'listInvoices':
+//   return listInvoiceRows(e, params.callback);
+
+function getInvoiceSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName('Invoices');
+  if(!sh) {
+    sh = ss.insertSheet('Invoices');
+    sh.appendRow(['id','date','branchIdx','branchName','custName','staffName',
+      'staffRole','items','subtotal','discount','ptsUsed','grand','payment',
+      'isCrossBranch','staffHomeBranchName']);
+  }
+  return sh;
+}
+
+function addInvoiceRow(data) {
+  const sh = getInvoiceSheet();
+  // ป้องกัน id ซ้ำ
+  const ids = sh.getRange(2, 1, Math.max(sh.getLastRow()-1,1), 1).getValues().flat();
+  if(ids.includes(data.id)) return ContentService.createTextOutput(JSON.stringify({ok:true,dup:true})).setMimeType(ContentService.MimeType.JSON);
+  sh.appendRow([
+    data.id, data.date, data.branchIdx, data.branchName, data.custName,
+    data.staffName, data.staffRole, data.items,
+    data.subtotal, data.discount, data.ptsUsed, data.grand, data.payment,
+    data.isCrossBranch, data.staffHomeBranchName
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ok:true})).setMimeType(ContentService.MimeType.JSON);
+}
+
+function listInvoiceRows(e, callback) {
+  const sh = getInvoiceSheet();
+  const lastRow = sh.getLastRow();
+  let rows = [];
+  if(lastRow > 1) {
+    const data = sh.getRange(2, 1, lastRow-1, 15).getValues();
+    rows = data.map(r => ({
+      id:r[0], date:r[1], branchIdx:r[2], branchName:r[3], custName:r[4],
+      staffName:r[5], staffRole:r[6], items:r[7],
+      subtotal:r[8], discount:r[9], ptsUsed:r[10], grand:r[11], payment:r[12],
+      isCrossBranch:r[13], staffHomeBranchName:r[14]
+    })).filter(r => r.id);
+  }
+  const json = JSON.stringify(rows);
+  if(callback) return ContentService.createTextOutput(callback+'('+json+')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}`;
+  navigator.clipboard?.writeText(code).then(() => showToast('✅ Copy Apps Script โค้ดแล้ว'));
+}
+
+async function importGoogleSheetCustomers(silent = false) {
   const statusEl = document.getElementById('gs-status');
-  if(statusEl) statusEl.textContent = 'กำลังดึงข้อมูลจาก Google Sheet...';
+  if(!silent && statusEl) statusEl.textContent = 'กำลังดึงข้อมูลจาก Google Sheet...';
   try {
     const data = await fetchGoogleSheetJSONP();
     if(data && data.success === false) throw new Error(data.error || 'Apps Script ส่ง error กลับมา');
@@ -1668,13 +2966,28 @@ async function importGoogleSheetCustomers() {
     renderRegistrationCustomers();
     renderDashboard();
 
-    const msg = `✅ ดึงจาก Google Sheet แล้ว: เพิ่มใหม่ ${added} คน / อัปเดต ${updated} คน`;
-    showToast(msg);
-    if(statusEl) statusEl.textContent = msg;
+    // อัปเดตตัวนับ POS ทุกครั้ง
+    const countEl = document.getElementById('pos-cust-count');
+    if(countEl) countEl.textContent = '👥 ลูกค้าในระบบ ' + customers.length + ' คน' + (silent ? ' · ซิงค์อัตโนมัติ ✅' : '');
+
+    if(!silent) {
+      const msg = `✅ ดึงจาก Google Sheet แล้ว: เพิ่มใหม่ ${added} คน / อัปเดต ${updated} คน`;
+      showToast(msg);
+      if(statusEl) statusEl.textContent = msg;
+    } else if(added > 0) {
+      // มีข้อมูลใหม่จากเครื่องอื่น แจ้งเตือนเงียบๆ
+      showToast(`☁️ มีลูกค้าใหม่จาก Google Sheet +${added} คน`);
+      const countEl2 = document.getElementById('pos-cust-count');
+      if(countEl2) countEl2.textContent = '👥 ลูกค้าในระบบ ' + customers.length + ' คน · มีข้อมูลใหม่ +' + added + ' คน ✅';
+    }
   } catch(err) {
     const msg = '❌ ดึงข้อมูลจาก Google Sheet ไม่สำเร็จ: ' + (err.message || err);
-    showToast(msg);
-    if(statusEl) statusEl.textContent = msg;
+    if(!silent) {
+      showToast(msg);
+      if(statusEl) statusEl.textContent = msg;
+    } else {
+      console.warn(msg);
+    }
   }
 }
 
@@ -1741,7 +3054,16 @@ function showPage(page) {
   if(page === 'inventory') renderInventory();
   if(page === 'tools') renderToolsSummary();
   if(page === 'registration') { generateRegistrationLink(); renderRegistrationCustomers(); }
-  if(page === 'cloud') { loadSupabaseConfigToForm(); updateCloudStatus(); }
+  if(page === 'cloud') {
+    loadSupabaseConfigToForm();
+    updateCloudStatus();
+    if(currentUser && currentUser.role === 'owner') {
+      const df = document.getElementById('owner-filter-date');
+      if(df && !df.value) df.value = today();
+      ownerRenderInvoices();
+      ownerRenderCustomers();
+    }
+  }
   if(page === 'report') {
     const rd = document.getElementById('report-date');
     if(!rd.value) rd.value = today();
@@ -1915,6 +3237,56 @@ function renderDashboard() {
         <div class="stat-sub">${bInv.length} บิลวันนี้</div>
       </div>`;
   }).join('');
+
+  // Birthday notifications
+  renderBirthdayWidget();
+}
+
+function renderBirthdayWidget() {
+  const el = document.getElementById('dash-birthday-list');
+  if(!el) return;
+  const todayMD = today().slice(5); // MM-DD
+  const tomorrowDate = new Date(); tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+  const tomorrowMD = tomorrowDate.toISOString().slice(5,10);
+  const in7 = [];
+  for(let i=1; i<=7; i++){
+    const d = new Date(); d.setDate(d.getDate()+i);
+    in7.push(d.toISOString().slice(5,10));
+  }
+
+  const branchCusts = customers.filter(c => c.dob && c.branchIdx === currentBranch);
+  const todayBirths    = branchCusts.filter(c => c.dob.slice(5) === todayMD);
+  const tomorrowBirths = branchCusts.filter(c => c.dob.slice(5) === tomorrowMD);
+  const soonBirths     = branchCusts.filter(c => in7.includes(c.dob.slice(5)) && c.dob.slice(5) !== todayMD && c.dob.slice(5) !== tomorrowMD);
+
+  if(!todayBirths.length && !tomorrowBirths.length && !soonBirths.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🎂</div>ไม่มีวันเกิดในช่วง 7 วันนี้</div>';
+    return;
+  }
+
+  const row = (c, label, color) => {
+    const pts = getCustomerPoints(c.id);
+    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.5rem;">🎂</span>
+        <div>
+          <strong>${c.name}</strong>
+          <span style="font-size:.78rem;color:var(--text-muted);margin-left:6px;">${c.phone}</span><br>
+          <span style="font-size:.8rem;color:var(--text-muted);">วันเกิด ${fmtDate(c.dob)}</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <span class="badge" style="background:${color};color:#fff;font-size:.78rem;">${label}</span><br>
+        <span style="font-size:.78rem;color:var(--text-muted);margin-top:3px;display:block;">${pts} pts</span>
+      </div>
+    </div>`;
+  };
+
+  let html = '';
+  if(todayBirths.length)    html += `<div style="font-weight:700;color:#dc2626;font-size:.88rem;margin-bottom:4px;">🎉 วันนี้!</div>` + todayBirths.map(c=>row(c,'วันนี้','#dc2626')).join('');
+  if(tomorrowBirths.length) html += `<div style="font-weight:700;color:#d97706;font-size:.88rem;margin:8px 0 4px;">⏰ พรุ่งนี้</div>` + tomorrowBirths.map(c=>row(c,'พรุ่งนี้','#d97706')).join('');
+  if(soonBirths.length)     html += `<div style="font-weight:700;color:#6b7280;font-size:.88rem;margin:8px 0 4px;">📅 ใน 7 วันนี้</div>` + soonBirths.map(c=>row(c,'เร็วๆนี้','#7e22ce')).join('');
+  el.innerHTML = html;
 }
 
 // ===================== POS =====================
@@ -2034,20 +3406,45 @@ function renderCartTotal() {
 }
 
 function searchPOSCustomer() {
-  const q = document.getElementById('pos-cust-search').value.trim().toLowerCase();
+  const raw = document.getElementById('pos-cust-search').value;
+  const q = raw.trim().toLowerCase().replace(/\s+/g,' ');
   const res = document.getElementById('pos-cust-result');
   if(!q) { res.innerHTML = ''; return; }
-  const found = customers.filter(c =>
-    c.name.toLowerCase().includes(q) ||
-    (c.phone && c.phone.includes(q))
-  ).slice(0,5);
-  if(!found.length) { res.innerHTML = '<span style="color:var(--danger);">ไม่พบลูกค้า</span>'; return; }
-  res.innerHTML = found.map(c =>
-    `<div style="cursor:pointer;padding:6px 10px;border-radius:7px;background:var(--primary-light);margin-bottom:4px;font-size:.86rem;"
+
+  // แสดงจำนวนลูกค้าทั้งหมดในระบบเพื่อ debug
+  if(customers.length === 0) {
+    res.innerHTML = '<span style="color:var(--danger);">⚠️ ยังไม่มีข้อมูลลูกค้าในระบบ กรุณากด ☁️ ดึงข้อมูล Cloud ก่อน</span>';
+    return;
+  }
+
+  const qPhone = q.replace(/\D/g,'');
+  const found = customers.filter(c => {
+    const name = (c.name || '').trim().toLowerCase();
+    const phone = (c.phone || '').replace(/\D/g,'');
+    const note  = (c.note || '').toLowerCase();
+    const email = (c.email || '').toLowerCase();
+    // ค้นหาจากชื่อ, เบอร์, อีเมล, หมายเหตุ — ทุกสาขา
+    return name.includes(q)
+      || email.includes(q)
+      || note.includes(q)
+      || (qPhone.length >= 3 && phone.includes(qPhone));
+  }).slice(0,10);
+
+  if(!found.length) {
+    res.innerHTML = `<span style="color:var(--danger);">ไม่พบลูกค้า "<strong>${raw}</strong>" (มีลูกค้าในระบบทั้งหมด ${customers.length} คน)</span>`;
+    return;
+  }
+
+  res.innerHTML = found.map(c => {
+    const branchName = ['Jimmy','Glam','Ladda'][c.branchIdx] || '-';
+    return `<div style="cursor:pointer;padding:8px 12px;border-radius:7px;background:var(--primary-light);margin-bottom:5px;font-size:.88rem;border:1px solid var(--border);"
+      onmouseover="this.style.background='#e9d5ff'" onmouseout="this.style.background='var(--primary-light)'"
       onclick="selectPOSCustomer('${c.id}')">
-      👤 ${c.name} · ${c.phone} · <strong>${getCustomerPoints(c.id)} pts</strong>
-    </div>`
-  ).join('');
+      👤 <strong>${c.name}</strong> · ${c.phone}
+      <span style="color:var(--text-muted);font-size:.78rem;"> · ${branchName}</span>
+      · <strong style="color:var(--primary-dark);">${getCustomerPoints(c.id)} pts</strong>
+    </div>`;
+  }).join('');
 }
 
 function selectPOSCustomer(id) {
@@ -2136,6 +3533,7 @@ function checkout() {
   }
 
   save();
+  pushInvoiceToGoogleSheet(inv);
   showReceipt(inv, earnedPts);
   showToast('✅ ชำระเงินสำเร็จ! ได้แต้ม +' + earnedPts);
   cart = [];
@@ -2183,7 +3581,34 @@ function closeReceipt() {
   document.getElementById('receiptCard').style.display = 'none';
 }
 
-function printReceipt() { window.print(); }
+function printReceipt() {
+  const receiptHTML = document.getElementById('receiptArea').innerHTML;
+  const branchLogo = document.querySelector('#receiptArea .receipt-logo')?.src || '';
+  const win = window.open('', '_blank', 'width=320,height=600,scrollbars=yes');
+  win.document.write(`<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"/>
+<title>ใบเสร็จ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @page { size: 58mm auto; margin: 2mm; }
+  body { font-family: 'Courier New', monospace; font-size: 12px; width: 58mm; background: #fff; color: #000; padding: 4px; }
+  .receipt-title { text-align: center; font-weight: 800; font-size: 13px; margin-bottom: 3px; }
+  .receipt-sub { text-align: center; font-size: 10px; color: #555; margin-bottom: 8px; }
+  .receipt-divider { border: none; border-top: 1px dashed #999; margin: 6px 0; }
+  .receipt-row { display: flex; justify-content: space-between; margin-bottom: 3px; font-size: 11px; }
+  .receipt-logo { width: 48px; height: 48px; object-fit: cover; border-radius: 10px; display: block; margin: 0 auto 6px; }
+  div[style*="text-align:center"] { text-align: center; margin-top: 6px; font-size: 11px; }
+  strong { font-weight: 800; }
+</style>
+</head>
+<body>
+${receiptHTML}
+</body>
+</html>`);
+  win.document.close();
+  win.onload = function() { win.focus(); win.print(); win.close(); };
+}
 
 // ===================== CRM =====================
 function addCustomer(fromPOS = false) {
@@ -2200,13 +3625,18 @@ function addCustomer(fromPOS = false) {
     dob:    fromPOS ? '' : (document.getElementById('cust-dob')||{}).value || '',
     note:   fromPOS ? '' : (document.getElementById('cust-note')||{}).value || '',
     createdAt: nowISO(),
-        points: 50,
   };
   customers.push(cust);
+  loyaltyTx.push({ id:uid(), custId:cust.id, type:'earn', pts:50, desc:'🎁 ส่วนลดต้อนรับลูกค้าใหม่', date:nowISO(), branchIdx:currentBranch });
   save();
-  pushCustomerCloud(cust);
+  pushCustomerCloud(cust).then(() => {
+    showToast('✅ เพิ่มลูกค้า ' + name + ' และ Sync Cloud แล้ว ☁️');
+  });
+  pushCustomerToGoogleSheet(cust);
   closeModal(fromPOS ? 'modal-add-cust-pos' : 'modal-add-customer');
-  showToast('✅ เพิ่มลูกค้า ' + name + ' แล้ว');
+  // อัปเดตตัวนับ POS
+  const countEl = document.getElementById('pos-cust-count');
+  if(countEl) countEl.textContent = '👥 ลูกค้าในระบบ ' + customers.length + ' คน';
   if(!fromPOS) renderCRM();
   // Reset
   ['name','phone','email','gender','dob','note'].forEach(f => {
@@ -2228,21 +3658,33 @@ function addCustomerFromPOS() {
     dob: '', note: '', createdAt: nowISO(),
   };
   customers.push(cust);
+  loyaltyTx.push({ id:uid(), custId:cust.id, type:'earn', pts:50, desc:'🎁 ส่วนลดต้อนรับลูกค้าใหม่', date:nowISO(), branchIdx:currentBranch });
   save();
-  pushCustomerCloud(cust);
-  closeModal('modal-add-cust-pos');
-  showToast('✅ เพิ่มลูกค้า ' + name + ' แล้ว');
+  // push ขึ้น Cloud ทันที แล้วแจ้งทุกเครื่อง
+  pushCustomerCloud(cust).then(() => {
+    showToast('✅ เพิ่มลูกค้า ' + name + ' และ Sync Cloud แล้ว ☁️');
+  });
+  // อัปเดตตัวนับ POS
+  const countEl = document.getElementById('pos-cust-count');
+  if(countEl) countEl.textContent = '👥 ลูกค้าในระบบ ' + customers.length + ' คน';
   document.getElementById('pos-cust-name').value = '';
   document.getElementById('pos-cust-phone').value = '';
   document.getElementById('pos-cust-email').value = '';
+  closeModal('modal-add-cust-pos');
   selectPOSCustomer(cust.id);
 }
 
 function renderCRM() {
-  const q = (document.getElementById('crm-search')||{}).value?.toLowerCase() || '';
+  const raw = (document.getElementById('crm-search')||{}).value || '';
+  const q = raw.trim().toLowerCase().replace(/\s+/g,' ');
+  const qPhone = q.replace(/\D/g,'');
   const list = customers.filter(c =>
     c.branchIdx === currentBranch &&
-    (c.name.toLowerCase().includes(q) || c.phone.includes(q) || (c.email||'').toLowerCase().includes(q))
+    (!q ||
+      (c.name||'').trim().toLowerCase().includes(q) ||
+      (qPhone && (c.phone||'').replace(/\D/g,'').includes(qPhone)) ||
+      (c.email||'').toLowerCase().includes(q)
+    )
   );
   const tbody = document.getElementById('crm-tbody');
   if(!list.length) {
@@ -2250,7 +3692,7 @@ function renderCRM() {
     return;
   }
   tbody.innerHTML = list.map((c,i) => {
-    const pts = c.points || getCustomerPoints(c.id) || 0;
+    const pts = getCustomerPoints(c.id) || 0;
     const lvl = getMemberLevel(pts);
     const svcCount = invoices.filter(inv => inv.custId === c.id).length;
     return `<tr>
@@ -2512,7 +3954,12 @@ function renderReferrals() {
 function renderCommissionDaily() {
   const dateStr = document.getElementById('comm-date').value;
   if(!dateStr) return;
-  const staff = staffByBranch[currentBranch];
+  const isStaff = currentUser && currentUser.role === 'staff';
+  const allStaff = staffByBranch[currentBranch];
+  // staff เห็นเฉพาะตัวเอง (จับคู่ชื่อ), owner/manager เห็นทุกคน
+  const staff = isStaff
+    ? allStaff.filter(s => s.name === (currentUser.full_name || ''))
+    : allStaff;
   const allInv = invoices.filter(i => i.branchIdx === currentBranch && i.date.startsWith(dateStr));
   const dayTotal = allInv.reduce((s,i) => s + i.grand, 0);
 
@@ -2562,7 +4009,11 @@ function renderCommissionDaily() {
 function renderCommissionMonthly() {
   const monthStr = document.getElementById('comm-month').value;
   if(!monthStr) return;
-  const staff = staffByBranch[currentBranch];
+  const isStaff = currentUser && currentUser.role === 'staff';
+  const allStaff = staffByBranch[currentBranch];
+  const staff = isStaff
+    ? allStaff.filter(s => s.name === (currentUser.full_name || ''))
+    : allStaff;
   const allInv = invoices.filter(i => i.branchIdx === currentBranch && i.date.startsWith(monthStr));
 
   // Group by date for junior
@@ -2836,14 +4287,23 @@ function renderPayrollSummary() {
   const monthStr = (document.getElementById('comm-payroll-month') || {}).value || today().slice(0,7);
   const el = document.getElementById('comm-payroll-result');
   if(!el) return;
+  const isStaff = currentUser && currentUser.role === 'staff';
 
-  const rows = getPayrollSummaryRows(monthStr).sort((a,b) => b.totalPay - a.totalPay);
+  let rows = getPayrollSummaryRows(monthStr).sort((a,b) => b.totalPay - a.totalPay);
+  if(isStaff) rows = rows.filter(r => r.name === (currentUser.full_name || ''));
   const activeRows = rows.filter(r => r.salary || r.totalSales || r.totalCommission);
   const totalSalary = rows.reduce((sum,r)=>sum+r.salary,0);
   const totalRegularComm = rows.reduce((sum,r)=>sum+r.regularCommission,0);
   const totalCrossComm = rows.reduce((sum,r)=>sum+r.crossCommission,0);
   const totalCommission = rows.reduce((sum,r)=>sum+r.totalCommission,0);
   const totalPay = rows.reduce((sum,r)=>sum+r.totalPay,0);
+  const summaryCards = isStaff ? '' : `
+    <div class="grid-4" style="margin-bottom:16px;">
+      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-label">พนักงานในสรุป</div><div class="stat-value">${rows.length}</div><div class="stat-sub">มีงาน/เงินเดือน ${activeRows.length} คน</div></div>
+      <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-label">เงินเดือนรวม</div><div class="stat-value">${fmt(totalSalary)}</div><div class="stat-sub">ฐานเงินเดือน</div></div>
+      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">คอมรวม</div><div class="stat-value">${fmt(totalCommission)}</div><div class="stat-sub">ปกติ ${fmt(totalRegularComm)} · ช่วยสาขา ${fmt(totalCrossComm)}</div></div>
+      <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-label">รวมต้องจ่าย</div><div class="stat-value">${fmt(totalPay)}</div><div class="stat-sub">เงินเดือน + คอม</div></div>
+    </div>`;
 
   const tableRows = rows.map(r => {
     const roleLabel = r.role === STAFF_ROLES.SENIOR ? 'ช่างใหญ่' : 'ผู้ช่วย';
@@ -2862,13 +4322,7 @@ function renderPayrollSummary() {
     </tr>`;
   }).join('');
 
-  el.innerHTML = `
-    <div class="grid-4" style="margin-bottom:16px;">
-      <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-label">พนักงานในสรุป</div><div class="stat-value">${rows.length}</div><div class="stat-sub">มีงาน/เงินเดือน ${activeRows.length} คน</div></div>
-      <div class="stat-card"><div class="stat-icon">💵</div><div class="stat-label">เงินเดือนรวม</div><div class="stat-value">${fmt(totalSalary)}</div><div class="stat-sub">ฐานเงินเดือน</div></div>
-      <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">คอมรวม</div><div class="stat-value">${fmt(totalCommission)}</div><div class="stat-sub">ปกติ ${fmt(totalRegularComm)} · ช่วยสาขา ${fmt(totalCrossComm)}</div></div>
-      <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-label">รวมต้องจ่าย</div><div class="stat-value">${fmt(totalPay)}</div><div class="stat-sub">เงินเดือน + คอม</div></div>
-    </div>
+  el.innerHTML = summaryCards + `
     <div class="card">
       <div class="card-title">🧾 สรุปเงินเดือนและค่าคอม ${monthStr}</div>
       <div class="table-wrap"><table>
@@ -2913,20 +4367,34 @@ function exportPayrollCSV() {
 
 // ===================== REPORT =====================
 function deleteInvoiceWithPin(invId) {
-  const pin = prompt('กรุณาใส่รหัส Owner เพื่อยืนยันการลบบิล:');
-  if(pin === null) return;
-  const sb_url = localStorage.getItem('hsm_supabase_url');
-  const sb_key = localStorage.getItem('hsm_supabase_key');
-  if(!sb_url || !sb_key) { alert('ไม่พบการตั้งค่า Supabase'); return; }
-  const sb = window.supabase.createClient(sb_url, sb_key);
-  sb.from('employees').select('id').eq('username','admin').eq('password',pin).eq('active',true).maybeSingle().then(({data,error}) => {
-    if(error || !data) { showToast('❌ รหัสไม่ถูกต้อง'); return; }
+  // Owner ลบได้เลย, staff ต้องใส่รหัส owner
+  const doDelete = async () => {
     invoices = invoices.filter(i => i.id !== invId);
     save();
+    // Sync ลบออกจาก Google Sheet
+    if (GOOGLE_SCRIPT_URL) {
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'deleteInvoice', id: invId })
+        });
+      } catch(e) { console.warn('Delete sheet error:', e.message); }
+    }
     renderReportDaily();
     renderDashboard();
+    ownerRenderInvoices();
     showToast('✅ ลบบิลเรียบร้อยแล้ว');
-  });
+  };
+  if (currentUser && currentUser.role === 'owner') {
+    if (confirm('ยืนยันลบบิลนี้?')) doDelete();
+    return;
+  }
+  const pin = prompt('กรุณาใส่รหัสผ่าน Owner เพื่อยืนยันการลบบิล:');
+  if (pin === null) return;
+  const ownerUser = USERS.find(u => u.role === 'owner' && u.password === pin);
+  if (!ownerUser) { showToast('❌ รหัสไม่ถูกต้อง'); return; }
+  doDelete();
 }function renderReportDaily() {
   const dateStr = document.getElementById('report-date').value;
   if(!dateStr) return;
@@ -3534,7 +5002,8 @@ function createWelcomeCustomer({name, phone, email='', gender='หญิง', do
     createdAt: nowISO(), source:'new_customer_registration', registrationChannel:channel,
     welcomeDiscountAvailable:true, welcomeDiscountAmount:50, welcomeVoucherCode:code };
   const voucher = { id:uid(), code, name:'ส่วนลดลูกค้าใหม่ ฿50 - '+name, value:50, minSpend:0, expiry:null, custId:id, type:'welcome50', used:false };
-  customers.push(cust); vouchers.push(voucher); save();
+  const welcomeTx = { id:uid(), custId:id, type:'earn', pts:50, desc:'🎁 ส่วนลดต้อนรับลูกค้าใหม่', date:nowISO(), branchIdx };
+  customers.push(cust); vouchers.push(voucher); loyaltyTx.push(welcomeTx); save();
   pushCustomerCloud(cust); pushVoucherCloud(voucher);
   return { customer:cust, duplicate:false };
 }
@@ -3607,19 +5076,46 @@ function getDefaultPageForRole(){
   if(currentUser.role === 'owner' || currentUser.role === 'manager') return 'dashboard';
   return 'pos';
 }
+// ===================== USERS / LOGIN =====================
+const USERS = [
+  { username:'owner', password:'Jimmy6395@',  full_name:'เจ้าของร้าน',      role:'owner', branch_id:1 },
+  { username:'jimmy', password:'Jimmy2026@',  full_name:'Jimmy Hair Studio', role:'staff', branch_id:1 },
+  { username:'glam',  password:'Glam2026@',   full_name:'Glam Studio',       role:'staff', branch_id:2 },
+  { username:'ladda', password:'Ladda2026@',  full_name:'Ladda',             role:'staff', branch_id:3 },
+];
 function requireLoginOrRedirect(){
   if(isRegistrationMode()) return true;
   currentUser = getCurrentUser();
   if(!currentUser){
-  currentUser = {
-    username: 'admin',
-    full_name: 'Owner',
-    role: 'owner',
-    branch_id: 1
-  };
-  localStorage.setItem('hsm_current_user', JSON.stringify(currentUser));
-}
+    showLoginScreen();
+    return false;
+  }
   return true;
+}
+function showLoginScreen(){
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('sidebar').style.display = 'none';
+  document.getElementById('main').style.display = 'none';
+}
+function hideLoginScreen(){
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('sidebar').style.display = 'flex';
+  document.getElementById('main').style.display = 'flex';
+  document.getElementById('main').style.flexDirection = 'column';
+}
+function doLogin(){
+  const u = document.getElementById('login-username').value.trim().toLowerCase();
+  const p = document.getElementById('login-password').value;
+  const user = USERS.find(x => x.username === u && x.password === p);
+  if(!user){ 
+    document.getElementById('login-error').textContent = '❌ ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง';
+    return;
+  }
+  currentUser = { username:user.username, full_name:user.full_name, role:user.role, branch_id:user.branch_id };
+  localStorage.setItem('hsm_current_user', JSON.stringify(currentUser));
+  hideLoginScreen();
+  applyRoleUI();
+  renderDashboard(); renderCRM(); renderLoyalty();
 }
 function applyRoleUI(){
   if(!currentUser) return;
@@ -3660,16 +5156,22 @@ function applyRoleUI(){
   const titles = {dashboard:'📊 แดชบอร์ด', pos:'🧾 POS / ออกบิล', crm:'👤 ข้อมูลลูกค้า', appointments:'📅 นัดหมาย'};
   const title = document.getElementById('pageTitle');
   if(title && titles[firstPage]) title.textContent = titles[firstPage];
+  // เปิด Owner UI
+  setTimeout(applyOwnerUI, 300);
 }
 function logoutUser(){
   localStorage.removeItem('hsm_current_user');
-  window.location.href = 'login.html';
+  currentUser = null;
+  document.getElementById('login-username').value = '';
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-error').textContent = '';
+  showLoginScreen();
 }
 
 // ===================== INIT =====================
 function init() {
-  if(!requireLoginOrRedirect()) return;
   load();
+  if(!requireLoginOrRedirect()) return;
   applyRoleUI();
   initSupabase();
   if(isRegistrationMode()) { enterPublicRegistration(); }
@@ -3695,6 +5197,31 @@ function init() {
 
   loadCloudData(true);
 
+  // ===== AUTO SYNC จาก Google Sheet ทุก 30 วินาที =====
+  if(GOOGLE_SCRIPT_URL) {
+    // ดึงครั้งแรกตอน load (หน่วง 3 วิให้หน้าโหลดเสร็จก่อน)
+    setTimeout(() => importGoogleSheetCustomers(true), 3000);
+    // ดึงซ้ำทุก 30 วินาที
+    setInterval(() => importGoogleSheetCustomers(true), 30000);
+    // ===== REALTIME INVOICE SYNC =====
+    startInvoiceRealtimeSync();
+  }
+
+  // อัปเดตตัวนับ POS ตอนเริ่ม
+  setTimeout(() => {
+    const countEl = document.getElementById('pos-cust-count');
+    if(countEl) countEl.textContent = '👥 ลูกค้าในระบบ ' + customers.length + ' คน';
+  }, 500);
+
+  // Birthday popup alert on load
+  setTimeout(() => {
+    const todayMD = today().slice(5);
+    const births = customers.filter(c => c.dob && c.dob.slice(5) === todayMD && c.branchIdx === currentBranch);
+    if(births.length) {
+      showToast('🎂 วันเกิดวันนี้: ' + births.map(c=>c.name).join(', '));
+    }
+  }, 1500);
+
   // Close modal on overlay click
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', e => {
@@ -3703,7 +5230,217 @@ function init() {
   });
 }
 
+// ===================== OWNER MASTER DASHBOARD =====================
+
+function applyOwnerUI() {
+  const isOwner = currentUser && currentUser.role === 'owner';
+  document.querySelectorAll('.owner-only').forEach(el => {
+    el.style.display = isOwner ? '' : 'none';
+  });
+  if (isOwner) {
+    const panel = document.getElementById('owner-master-panel');
+    if (panel) panel.style.display = 'block';
+    // ตั้งวันที่เริ่มต้น = วันนี้
+    const df = document.getElementById('owner-filter-date');
+    if (df && !df.value) df.value = today();
+    ownerRenderInvoices();
+    ownerRenderCustomers();
+  }
+}
+
+// ดึงบิลทุกสาขาจาก Google Sheet แล้ว merge เข้า invoices array
+async function ownerPullAllBranches() {
+  showToast('⏳ กำลังดึงข้อมูลทุกสาขา...');
+  try {
+    await syncInvoicesFromSheet(false);
+    await importGoogleSheetCustomers(false);
+    ownerRenderInvoices();
+    ownerRenderCustomers();
+    showToast('✅ ดึงข้อมูลทุกสาขาเรียบร้อย');
+  } catch(e) {
+    showToast('❌ ดึงข้อมูลไม่สำเร็จ: ' + e.message);
+  }
+}
+
+function ownerRenderInvoices() {
+  const branchFilter = document.getElementById('owner-filter-branch')?.value;
+  const dateFilter   = document.getElementById('owner-filter-date')?.value;
+  let list = [...invoices];
+  if (branchFilter !== '' && branchFilter !== null && branchFilter !== undefined)
+    list = list.filter(i => String(i.branchIdx) === String(branchFilter));
+  if (dateFilter)
+    list = list.filter(i => (i.date || '').startsWith(dateFilter));
+  list.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+  // Summary cards
+  const grid = document.getElementById('owner-summary-grid');
+  if (grid) {
+    const byBranch = {};
+    BRANCHES.forEach((br,idx) => { byBranch[idx] = { total:0, count:0, name:br }; });
+    list.forEach(i => {
+      const bi = Number(i.branchIdx) || 0;
+      if (!byBranch[bi]) byBranch[bi] = { total:0, count:0, name: BRANCHES[bi] || 'สาขา'+bi };
+      byBranch[bi].total += Number(i.grand) || 0;
+      byBranch[bi].count++;
+    });
+    grid.innerHTML = Object.values(byBranch).map(b => `
+      <div class="stat-card">
+        <div class="stat-icon">🏪</div>
+        <div class="stat-label">${b.name}</div>
+        <div class="stat-value" style="font-size:1.3rem;">${fmt(b.total)}</div>
+        <div class="stat-sub">${b.count} บิล</div>
+      </div>`).join('');
+  }
+
+  // Table
+  const tbody = document.getElementById('owner-inv-tbody');
+  if (!tbody) return;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state">ไม่มีข้อมูล</div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.slice(0,200).map(inv => `
+    <tr>
+      <td style="white-space:nowrap;">${fmtDateTime(inv.date)}</td>
+      <td><span class="badge badge-purple">${BRANCHES[inv.branchIdx] || '-'}</span></td>
+      <td><strong>${inv.custName || '-'}</strong></td>
+      <td>${inv.staffName || '-'}</td>
+      <td style="font-size:.8rem;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+        ${(inv.items||[]).map(it=>it.name||it).join(', ')}
+      </td>
+      <td><strong>${fmt(inv.grand)}</strong></td>
+      <td>${inv.payment || '-'}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm btn-outline" onclick="ownerOpenEditInvoice('${inv.id}')">✏️</button>
+        <button class="btn btn-sm btn-danger" onclick="ownerDeleteInvoice('${inv.id}')">🗑</button>
+      </td>
+    </tr>`).join('');
+}
+
+function ownerOpenEditInvoice(id) {
+  const inv = invoices.find(i => i.id === id);
+  if (!inv) return;
+  document.getElementById('oedit-inv-id').value   = id;
+  document.getElementById('oedit-custName').value  = inv.custName || '';
+  document.getElementById('oedit-staffName').value = inv.staffName || '';
+  document.getElementById('oedit-grand').value     = inv.grand || 0;
+  document.getElementById('oedit-discount').value  = inv.discount || 0;
+  document.getElementById('oedit-payment').value   = inv.payment || 'เงินสด';
+  document.getElementById('oedit-items').value     = (inv.items||[]).map(it=>it.name||it).join(', ');
+  openModal('modal-owner-edit-inv');
+}
+
+async function ownerSaveEditInvoice() {
+  const id       = document.getElementById('oedit-inv-id').value;
+  const inv      = invoices.find(i => i.id === id);
+  if (!inv) return;
+  inv.custName   = document.getElementById('oedit-custName').value.trim();
+  inv.staffName  = document.getElementById('oedit-staffName').value.trim();
+  inv.grand      = parseFloat(document.getElementById('oedit-grand').value) || 0;
+  inv.discount   = parseFloat(document.getElementById('oedit-discount').value) || 0;
+  inv.payment    = document.getElementById('oedit-payment').value;
+  const itemsRaw = document.getElementById('oedit-items').value;
+  inv.items      = itemsRaw.split(',').map(s => ({ name: s.trim(), qty:1, price:0 })).filter(it=>it.name);
+  save();
+  // Sync ขึ้น Google Sheet
+  await pushInvoiceToGoogleSheet(inv);
+  closeModal('modal-owner-edit-inv');
+  ownerRenderInvoices();
+  renderDashboard();
+  showToast('✅ แก้ไขบิลและ sync Sheet เรียบร้อย');
+}
+
+async function ownerDeleteInvoice(id) {
+  if (!confirm('ลบบิลนี้จากทุกเครื่องและ Google Sheet?')) return;
+  // ลบจาก local
+  invoices = invoices.filter(i => i.id !== id);
+  save();
+  // ลบจาก Google Sheet
+  if (GOOGLE_SCRIPT_URL) {
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'deleteInvoice', id })
+      });
+    } catch(e) { console.warn('Delete sheet error:', e.message); }
+  }
+  ownerRenderInvoices();
+  renderDashboard();
+  showToast('✅ ลบบิลเรียบร้อย');
+}
+
+function ownerRenderCustomers() {
+  const search = (document.getElementById('owner-cust-search')?.value || '').toLowerCase();
+  const branchFilter = document.getElementById('owner-cust-branch')?.value;
+  let list = [...customers];
+  if (branchFilter !== '' && branchFilter !== undefined)
+    list = list.filter(c => String(c.branchIdx) === String(branchFilter));
+  if (search)
+    list = list.filter(c =>
+      (c.name||'').toLowerCase().includes(search) ||
+      (c.phone||'').includes(search)
+    );
+  list.sort((a,b) => (b.totalSpend||0) - (a.totalSpend||0));
+  const tbody = document.getElementById('owner-cust-tbody');
+  if (!tbody) return;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">ไม่มีข้อมูล</div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.slice(0,200).map(c => `
+    <tr>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.phone||'-'}</td>
+      <td>${BRANCHES[c.branchIdx]||'-'}</td>
+      <td><strong>${c.points||0}</strong> pt</td>
+      <td>${fmt(c.totalSpend||0)}</td>
+      <td>${c.visitCount||0} ครั้ง</td>
+      <td><button class="btn btn-sm btn-outline" onclick="ownerOpenEditCustomer('${c.id}')">✏️ แก้ไข</button></td>
+    </tr>`).join('');
+}
+
+function ownerOpenEditCustomer(id) {
+  const c = customers.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById('ocedit-id').value         = id;
+  document.getElementById('ocedit-name').value       = c.name || '';
+  document.getElementById('ocedit-phone').value      = c.phone || '';
+  document.getElementById('ocedit-email').value      = c.email || '';
+  document.getElementById('ocedit-dob').value        = c.dob || '';
+  document.getElementById('ocedit-points').value     = c.points || 0;
+  document.getElementById('ocedit-branchIdx').value  = c.branchIdx || 0;
+  openModal('modal-owner-edit-cust');
+}
+
+async function ownerSaveEditCustomer() {
+  const id = document.getElementById('ocedit-id').value;
+  const c  = customers.find(x => x.id === id);
+  if (!c) return;
+  c.name       = document.getElementById('ocedit-name').value.trim();
+  c.phone      = document.getElementById('ocedit-phone').value.trim();
+  c.email      = document.getElementById('ocedit-email').value.trim();
+  c.dob        = document.getElementById('ocedit-dob').value;
+  c.points     = parseInt(document.getElementById('ocedit-points').value) || 0;
+  c.branchIdx  = parseInt(document.getElementById('ocedit-branchIdx').value) || 0;
+  save();
+  // Sync ขึ้น Google Sheet
+  if (GOOGLE_SCRIPT_URL) {
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'updateCustomer', ...c })
+      });
+    } catch(e) { console.warn('Customer sync error:', e.message); }
+  }
+  closeModal('modal-owner-edit-cust');
+  ownerRenderCustomers();
+  renderCRM();
+  showToast('✅ แก้ไขลูกค้าและ sync Sheet เรียบร้อย');
+}
+
 window.onload = init;
 </script>
-</body>
-</html>
+
+</body></html>
